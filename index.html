@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f3b4a6" />
+    <meta name="color-scheme" content="light" />
+    <meta
+      name="description"
+      content="一份只给她的生日特别更新：完成四个小补丁，重启进入被爱包围的一天。"
+    />
+    <title>人生系统 · 生日特别更新</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ffd45a'/%3E%3Cpath d='M32 52C15 40 10 31 10 23a13 13 0 0 1 22-8 13 13 0 0 1 22 8c0 8-5 17-22 29Z' fill='%23f06955' stroke='%23282342' stroke-width='4' stroke-linejoin='round'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#mainContent">跳到主要内容</a>
+
+    <div class="desk-decor" aria-hidden="true">
+      <span class="decor-sun"></span>
+      <span class="decor-checker"></span>
+      <span class="decor-squiggle">
+        <svg viewBox="0 0 180 58" focusable="false">
+          <path
+            d="M8 35 C28 4 45 5 62 31 S98 58 119 29 S153 5 172 28"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="8"
+            stroke-linecap="round"
+          />
+        </svg>
+      </span>
+      <span class="sticky-note sticky-note--left">
+        <span>仅限本人使用</span>
+        <svg viewBox="0 0 120 34" focusable="false">
+          <path
+            d="M5 9 C34 28 74 26 108 10 M94 6 L109 10 L100 23"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="4"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </span>
+      <span class="sticky-note sticky-note--right">偏爱已到账</span>
+    </div>
+
+    <div id="app" data-phase="loading">
+      <header class="menubar">
+        <div class="brand" aria-label="小鱼 OS">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 28 28" focusable="false">
+              <path
+                d="M14 24.2 C7.4 19.7 3.8 16 3.8 11.2 A6.2 6.2 0 0 1 14 7.3 A6.2 6.2 0 0 1 24.2 11.2 C24.2 16 20.6 19.7 14 24.2Z"
+                fill="currentColor"
+              />
+            </svg>
+          </span>
+          <span class="brand-name" data-system-name>小鱼 OS</span>
+          <span class="brand-version">v<span data-version>27.0</span></span>
+        </div>
+
+        <div class="menubar-pill" aria-label="当前模式">
+          <span class="menubar-pill-dot" aria-hidden="true"></span>
+          <span>今天 · 生日模式</span>
+        </div>
+
+        <div class="menubar-tools">
+          <time id="systemClock" class="system-clock" datetime="">--:--</time>
+          <button
+            id="soundToggle"
+            class="sound-toggle"
+            type="button"
+            aria-pressed="false"
+            aria-label="开启背景音乐"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M4 9.5 H8 L13 5.5 V18.5 L8 14.5 H4Z" fill="currentColor" />
+              <path
+                class="sound-wave sound-wave--one"
+                d="M16 9 C17.4 10.4 17.4 13.6 16 15"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+              />
+              <path
+                class="sound-wave sound-wave--two"
+                d="M18.6 6.4 C21.4 9.1 21.4 14.9 18.6 17.6"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+              />
+              <path
+                class="sound-slash"
+                d="M5 5 L19 19"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.4"
+                stroke-linecap="round"
+              />
+            </svg>
+            <span id="soundLabel">音乐关</span>
+          </button>
+        </div>
+      </header>
+
+      <main id="mainContent" class="workspace" tabindex="-1">
+        <div id="stageHost" aria-busy="false"></div>
+      </main>
+    </div>
+
+    <div id="rebootCurtain" class="reboot-curtain" role="status" aria-live="assertive" aria-hidden="true">
+      <span class="reboot-glyph" aria-hidden="true">
+        <svg viewBox="0 0 72 72" focusable="false">
+          <circle cx="36" cy="36" r="24" fill="none" stroke="currentColor" stroke-width="6" />
+          <path
+            d="M36 17 A19 19 0 0 1 55 36"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="7"
+            stroke-linecap="round"
+          />
+          <path
+            d="M48 17 L57 20 L56 10"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </span>
+      <span id="rebootLabel">正在重启，进入生日模式…</span>
+    </div>
+
+    <div id="confettiLayer" class="confetti-layer" aria-hidden="true"></div>
+
+    <dialog
+      id="letterDialog"
+      class="letter-dialog"
+      aria-labelledby="letterDialogTitle"
+      aria-describedby="letterDialogBody"
+    >
+      <form method="dialog" class="letter-dialog-form">
+        <header class="letter-dialog-head">
+          <span class="letter-stamp" aria-hidden="true">仅你<br />可见</span>
+          <button class="icon-button letter-close" type="submit" aria-label="关闭这封信" autofocus>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path
+                d="M6 6 L18 18 M18 6 L6 18"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.4"
+                stroke-linecap="round"
+              />
+            </svg>
+          </button>
+        </header>
+        <div id="letterDialogBody" class="letter-dialog-body">
+          <p class="letter-salutation">给今天的主角，<span data-her-name>小鱼</span>：</p>
+          <h2 id="letterDialogTitle">有一封没有写进更新日志的信</h2>
+          <p>
+            系统日志里写了很多“优化”和“修复”，但有一件事一直没变：喜欢你，是我所有版本里最确定的一段代码。
+          </p>
+          <p>
+            你不需要在今天特别完美。可以睡懒觉，可以挑食，可以突然改变主意，也可以什么都不做。今天你只需要负责开心，剩下的交给我。
+          </p>
+          <p>
+            如果以后的某一天，生活又弹出难处理的小故障，记得回来找我。抱抱永久有效，偏爱你随时在线。
+          </p>
+          <p class="letter-wish">生日快乐。新的一岁，也请继续被我偏爱。</p>
+          <p class="letter-signature">
+            <span data-from-name>LH</span>
+            <small>你的专属系统管理员</small>
+          </p>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="memoryDialog" class="memory-dialog" aria-labelledby="memoryDialogTitle">
+      <div class="memory-shell">
+        <header class="memory-head">
+          <div class="memory-heading-group">
+            <span class="memory-label">照片回忆放映机</span>
+            <h2 id="memoryDialogTitle">把喜欢的瞬间，倒带一遍。</h2>
+          </div>
+          <button id="closeMemories" class="icon-button" type="button" aria-label="关闭照片回忆" autofocus>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path
+                d="M6 6 L18 18 M18 6 L6 18"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.4"
+                stroke-linecap="round"
+              />
+            </svg>
+          </button>
+        </header>
+
+        <div class="memory-viewer">
+          <button id="prevMemory" class="memory-nav memory-nav--prev" type="button" aria-label="上一张回忆">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path
+                d="M15 5 L8 12 L15 19"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </button>
+
+          <figure class="memory-photo" id="memoryPhoto">
+            <div class="memory-photo-frame" id="memoryPhotoFrame">
+              <img
+                id="memoryImage"
+                src="./assets/memories/01-sunset.svg"
+                alt=""
+                width="1200"
+                height="800"
+                draggable="false"
+              />
+            </div>
+            <figcaption class="memory-caption" id="memoryCaption" aria-live="polite" aria-atomic="true">
+              <div class="memory-meta">
+                <span id="memoryCounter">01 / 04</span>
+                <span id="memoryDate"></span>
+              </div>
+              <h3 id="memoryTitle"></h3>
+              <p id="memoryText"></p>
+            </figcaption>
+          </figure>
+
+          <button id="nextMemory" class="memory-nav memory-nav--next" type="button" aria-label="下一张回忆">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path
+                d="M9 5 L16 12 L9 19"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </button>
+        </div>
+
+        <div class="memory-filmstrip" id="memoryFilmstrip" aria-label="选择一张照片回忆"></div>
+
+        <div class="memory-dialog-footer" id="memoryDialogFooter" hidden>
+          <p>不用全部看完，随时可以继续下一项。</p>
+          <button id="nextFromMemories" class="btn btn--primary" type="button">
+            进入下一个补丁
+          </button>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog
+      id="replayDialog"
+      class="confirm-dialog"
+      aria-labelledby="replayDialogTitle"
+      aria-describedby="replayDialogDescription"
+    >
+      <form method="dialog" class="confirm-card">
+        <span class="confirm-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" focusable="false">
+            <path
+              d="M19.3 9 A8 8 0 1 0 20 14.6"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.3"
+              stroke-linecap="round"
+            />
+            <path
+              d="M19.6 4.7 L19.4 9.4 L14.8 8.7"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.3"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </span>
+        <h2 id="replayDialogTitle">要重新体验一次吗？</h2>
+        <p id="replayDialogDescription">
+          当前的完成进度和已经抽到的特权券都会被清空，这个操作不能撤销。
+        </p>
+        <div class="confirm-actions">
+          <button class="btn confirm-cancel" type="submit" autofocus>保留现在</button>
+          <button id="confirmReplay" class="btn btn--danger" type="button">从头开始</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog
+      id="patchLogDialog"
+      class="log-dialog"
+      aria-labelledby="logDialogTitle"
+      aria-describedby="logDialogLead"
+    >
+      <form method="dialog" class="log-card">
+        <header class="log-head">
+          <span class="log-label">已安装日志</span>
+          <button class="icon-button" type="submit" aria-label="关闭安装日志" autofocus>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path
+                d="M6 6 L18 18 M18 6 L6 18"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.4"
+                stroke-linecap="round"
+              />
+            </svg>
+          </button>
+        </header>
+        <div class="log-body">
+          <p class="stage-kicker" id="logDialogKicker">补丁记录</p>
+          <h2 id="logDialogTitle">抱抱修复</h2>
+          <p class="log-lead" id="logDialogLead"></p>
+          <div class="log-result">
+            <span>安装结果</span>
+            <strong id="logDialogResult"></strong>
+          </div>
+        </div>
+      </form>
+    </dialog>
+
+    <noscript>
+      <div class="noscript-card">
+        <h1>这场生日更新需要 JavaScript</h1>
+        <p>请在浏览器中启用 JavaScript 后重新打开页面，我就把惊喜完整交给你。</p>
+      </div>
+    </noscript>
+
+    <script src="./app.js" defer></script>
+  </body>
+</html>

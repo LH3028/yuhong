@@ -1,0 +1,428 @@
+{
+  "origin": "http://127.0.0.1:4188/",
+  "passed": 84,
+  "failed": 0,
+  "results": [
+    {
+      "name": "desktop intro is visible with five update patches",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "intro uses personalized name",
+      "pass": true,
+      "detail": "小鱼🐟"
+    },
+    {
+      "name": "desktop intro has no horizontal overflow",
+      "pass": true,
+      "detail": "viewport=1440, document=1440, body=1440"
+    },
+    {
+      "name": "desktop intro buttons all have accessible names",
+      "pass": true,
+      "detail": "unnamed=0"
+    },
+    {
+      "name": "desktop intro has exactly one h1",
+      "pass": true,
+      "detail": "h1=1"
+    },
+    {
+      "name": "desktop intro range is programmatically labeled",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "mascot eyes respond to pointer",
+      "pass": true,
+      "detail": "translate(-2.45px, -0.84px)"
+    },
+    {
+      "name": "patch 1 opens with hug interaction",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "rail marks patch 1 active",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "releasing a short hug resets the charge",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "holding completes patch 1",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "completed patch offers a user-paced continue action",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "continue action receives keyboard focus",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "next patch does not auto-advance",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "mid-progress reload offers resume and preserves checkpoint",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "resume continues at memory patch with progress intact",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "new stage focus moves to its primary control",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "memory patch opens gallery and completes without viewing every photo",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "memory gallery CTA enters the next patch directly",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "three taps fill all hearts",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "like patch advances progress to 60%",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop shine stage buttons all have accessible names",
+      "pass": true,
+      "detail": "unnamed=0"
+    },
+    {
+      "name": "desktop shine stage has exactly one h1",
+      "pass": true,
+      "detail": "h1=1"
+    },
+    {
+      "name": "desktop shine stage range is programmatically labeled",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "range updates readout, fill, and energy tier",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "reaching 100% completes smile patch",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "cake seal opens and announces switch state",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "cake result stays visible before restart",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "all five patches are marked done",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "reboot curtain appears",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "finale has celebratory confetti",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "completion is persisted with versioned state",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop finale has no horizontal overflow",
+      "pass": true,
+      "detail": "viewport=1440, document=1425, body=1425"
+    },
+    {
+      "name": "desktop finale buttons all have accessible names",
+      "pass": true,
+      "detail": "unnamed=0"
+    },
+    {
+      "name": "desktop finale has exactly one h1",
+      "pass": true,
+      "detail": "h1=1"
+    },
+    {
+      "name": "desktop finale range is programmatically labeled",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "confetti cleans itself up",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "installed badge opens its patch log",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "patch log returns focus to its badge",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "photo memory dialog opens with first memory and thumbnails",
+      "pass": true,
+      "detail": "{\"modal\":true,\"thumbs\":4,\"counter\":\"01 / 04\",\"title\":\"落日把海面染成橘色\",\"src\":\"./assets/memories/01-sunset.svg\",\"loaded\":true,\"footerHidden\":true,\"orientation\":\"landscape\"}"
+    },
+    {
+      "name": "9:16 portrait photo fits the gallery frame without cropping",
+      "pass": true,
+      "detail": "{\"orientation\":\"portrait\",\"ratio\":0.5630434782608695}"
+    },
+    {
+      "name": "16:9 landscape photo fits the gallery frame without cropping",
+      "pass": true,
+      "detail": "{\"orientation\":\"landscape\",\"ratio\":1.7782608695652173}"
+    },
+    {
+      "name": "ArrowRight advances memory and updates live caption",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "End jumps to the last memory",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "swiping left wraps to the first memory",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "thumbnail selects its memory",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "closing memory returns focus to its trigger",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "coupon machine reveals a privilege and updates count",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "coupon button changes its next action",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "six draws form a shuffled deck without repeats",
+      "pass": true,
+      "detail": "dessert,chores,hug,date,boss,favor"
+    },
+    {
+      "name": "coupon count reaches six and persists",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "letter dialog opens as a native modal",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "letter dialog focuses its close control",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Escape closes letter and restores focus",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "background scroll lock is released",
+      "pass": true,
+      "detail": "{\"hasDialog\":false,\"htmlClass\":\"\",\"dialogOpen\":false,\"dialogClass\":\"letter-dialog\"}"
+    },
+    {
+      "name": "sound toggle starts synthesized background music",
+      "pass": true,
+      "detail": "oscillators=5"
+    },
+    {
+      "name": "background music keeps scheduling notes",
+      "pass": true,
+      "detail": "5 → 11"
+    },
+    {
+      "name": "sound can be muted and music stops scheduling",
+      "pass": true,
+      "detail": "11 → 11"
+    },
+    {
+      "name": "reload restores birthday desktop and drawn coupons",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "replay asks for confirmation before clearing progress",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "cancel keeps completed state and coupons",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "confirmed replay clears state and restores intro",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile intro has no horizontal overflow",
+      "pass": true,
+      "detail": "viewport=390, document=390, body=390"
+    },
+    {
+      "name": "mobile primary action fits viewport",
+      "pass": true,
+      "detail": "32.0–358.0"
+    },
+    {
+      "name": "mobile primary action is at least 44px tall",
+      "pass": true,
+      "detail": "58.0px"
+    },
+    {
+      "name": "mobile intro keeps assistant and primary action above the fold",
+      "pass": true,
+      "detail": "assistant=341px, action=656px, height=111px"
+    },
+    {
+      "name": "mobile patch 1 has no horizontal overflow",
+      "pass": true,
+      "detail": "viewport=390, document=390, body=390"
+    },
+    {
+      "name": "mobile hug keeps assistant and hold control visible together",
+      "pass": true,
+      "detail": "assistant=341px, action=662px"
+    },
+    {
+      "name": "mobile memory patch can continue immediately without viewing every photo",
+      "pass": true,
+      "detail": "{\"footerVisible\":true,\"label\":\"进入下一个补丁\",\"counter\":\"01 / 04\",\"nextHeight\":48,\"progress\":\"40\"}"
+    },
+    {
+      "name": "closing memory patch early still leaves the next patch available",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile finale has no horizontal overflow",
+      "pass": true,
+      "detail": "viewport=390, document=390, body=390"
+    },
+    {
+      "name": "mobile finale controls fit and meet 44px touch targets",
+      "pass": true,
+      "detail": "#drawCoupon:294×54, #openLetter:294×54, #replayExperience:107×44, #soundToggle:44×44, .installed-chip:0:118×44, .installed-chip:1:141×44, .installed-chip:2:118×44, .installed-chip:3:125×44, .installed-chip:4:130×44"
+    },
+    {
+      "name": "mobile letter dialog stays in viewport",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile memory gallery fits viewport with accessible controls",
+      "pass": true,
+      "detail": "{\"dialog\":{\"left\":19,\"right\":371,\"top\":165.015625,\"bottom\":678.984375},\"navs\":[{\"width\":46,\"height\":46},{\"width\":46,\"height\":46}],\"thumbs\":4,\"loaded\":true,\"counter\":\"01 / 04\"}"
+    },
+    {
+      "name": "compact 1440×900 birthday desktop fits the viewport",
+      "pass": true,
+      "detail": "top=94.7, bottom=845.3"
+    },
+    {
+      "name": "saved coupon collection is restored from structured progress",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "reduced-motion media query is active",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "reduced motion removes confetti movement",
+      "pass": true,
+      "detail": "none"
+    },
+    {
+      "name": "reduced motion keeps gentle opacity feedback only",
+      "pass": true,
+      "detail": "opacity"
+    },
+    {
+      "name": "reduced motion keeps memory dialog feedback opacity-only",
+      "pass": true,
+      "detail": "opacity"
+    },
+    {
+      "name": "reduced motion keeps off-screen skip link hidden",
+      "pass": true,
+      "detail": "bottom=-19.8, transform=matrix(1, 0, 0, 1, 0, -79.35)"
+    },
+    {
+      "name": "skip link appears on keyboard focus in reduced motion",
+      "pass": true,
+      "detail": "focused=true, active=skip-link, top=10.0, bottom=59.6, transform=matrix(1, 0, 0, 1, 0, 0)"
+    },
+    {
+      "name": "reduced motion disables pointer-following eyes",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "no console or runtime errors",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "runtimeErrors": []
+}

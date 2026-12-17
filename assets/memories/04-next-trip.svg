@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+  <rect width="1200" height="800" fill="#cdeee5"/>
+  <circle cx="986" cy="138" r="82" fill="#ffd45a" stroke="#282342" stroke-width="11"/>
+  <path d="M166 190 H336 C350 190 359 200 359 214 C359 228 349 238 336 238 H236 C232 262 204 272 186 254 C170 276 140 270 136 246 C106 248 86 224 100 204 C112 189 140 190 166 190 Z" fill="#fffdf7" stroke="#282342" stroke-width="10" stroke-linejoin="round"/>
+  <path d="M750 220 H892 C904 220 914 230 914 242 C914 254 904 264 892 264 H840 C832 282 808 286 794 270 C776 286 750 278 746 260 C720 260 708 236 724 224 C734 216 742 220 750 220 Z" fill="#fffdf7" stroke="#282342" stroke-width="10" stroke-linejoin="round"/>
+  <path d="M0 482 C178 392 328 386 496 450 C654 510 756 514 892 456 C1010 406 1110 398 1200 424 V800 H0 Z" fill="#96d9c2" stroke="#282342" stroke-width="12"/>
+  <path d="M0 592 C202 520 370 558 530 610 C716 670 928 604 1200 526 V800 H0 Z" fill="#f6bfd0" stroke="#282342" stroke-width="12"/>
+  <path d="M466 800 C494 704 566 660 614 594 C652 542 642 492 602 458 C560 422 562 386 602 350 C652 304 744 318 790 368 C842 424 828 498 792 558 C760 610 748 660 762 716 C770 746 794 774 820 800 Z" fill="#fff8e9" stroke="#282342" stroke-width="12"/>
+  <path d="M592 766 C646 722 692 670 708 612 C722 560 716 514 684 480" fill="none" stroke="#ffd45a" stroke-width="18" stroke-linecap="round" stroke-dasharray="46 34"/>
+  <g stroke="#282342" stroke-width="11" stroke-linejoin="round">
+    <rect x="716" y="356" width="22" height="264" rx="10" fill="#fffdf7"/>
+    <path d="M727 368 C780 342 832 344 864 370 L727 410 Z" fill="#f06955"/>
+    <path d="M727 414 C778 390 816 392 848 418 L727 448 Z" fill="#ffd45a"/>
+    <path d="M726 422 C714 408 700 415 702 436 C706 452 718 460 726 462 Z" fill="#f06955"/>
+    <rect x="244" y="610" width="292" height="90" rx="34" fill="#f06955"/>
+    <path d="M298 610 C328 542 430 538 484 610 Z" fill="#ffd45a"/>
+    <path d="M326 610 C352 568 414 568 448 610 Z" fill="#8ed8e8"/>
+    <circle cx="326" cy="704" r="42" fill="#282342"/>
+    <circle cx="326" cy="704" r="17" fill="#fffdf7"/>
+    <circle cx="468" cy="704" r="42" fill="#282342"/>
+    <circle cx="468" cy="704" r="17" fill="#fffdf7"/>
+    <circle cx="530" cy="642" r="11" fill="#ffd45a"/>
+  </g>
+  <g fill="#f06955" stroke="#282342" stroke-width="8">
+    <path d="M982 552 C946 530 920 536 912 560 C906 586 938 608 976 626 C1018 604 1048 578 1040 550 C1032 526 1006 526 982 552Z"/>
+  </g>
+</svg>
