@@ -327,7 +327,7 @@ async function runDesktopJourney() {
   const herName = await evaluate(`document.querySelector("[data-her-name]").textContent.trim()`);
   const storageKey = await evaluate(`document.querySelector("#app").dataset.storageKey`);
 
-  check("desktop intro is visible with five update patches", await evaluate(`document.querySelector("#app").dataset.phase === "intro" && document.querySelector("#startUpdate") !== null && document.querySelectorAll(".patch-item").length === 5`));
+  check("desktop intro is visible with six update patches", await evaluate(`document.querySelector("#app").dataset.phase === "intro" && document.querySelector("#startUpdate") !== null && document.querySelectorAll(".patch-item").length === 6`));
   check("intro uses personalized name", await evaluate(`document.querySelector("#stageHeading")?.textContent.includes(${JSON.stringify(herName)})`), herName);
   await assertNoHorizontalOverflow("desktop intro");
   await auditAccessibleNames("desktop intro");
@@ -341,7 +341,7 @@ async function runDesktopJourney() {
   await click("#startUpdate");
   await waitFor(`document.querySelector("#hugButton")`);
   await delay(260);
-  check("patch 1 opens with hug interaction", await evaluate(`document.querySelector("#sysStatus").textContent.includes("正在安装补丁 1 / 5")`));
+  check("patch 1 opens with hug interaction", await evaluate(`document.querySelector("#sysStatus").textContent.includes("正在安装补丁 1 / 6")`));
   check("rail marks patch 1 active", await evaluate(`document.querySelector('[data-patch="0"]').dataset.state === "active"`));
   await screenshot("desktop-02-hug");
 
@@ -351,7 +351,7 @@ async function runDesktopJourney() {
 
   await mouseHold("#hugButton", 1120);
   await waitFor(`document.querySelector("#hugButton")?.classList.contains("is-complete")`);
-  check("holding completes patch 1", await evaluate(`document.querySelector("#updateProgress").getAttribute("aria-valuenow") === "20" && document.querySelector("#hugButton").disabled`));
+  check("holding completes patch 1", await evaluate(`document.querySelector("#updateProgress").getAttribute("aria-valuenow") === "17" && document.querySelector("#hugButton").disabled`));
 
   await waitFor(`document.querySelector("#nextPatchButton")`);
   await delay(100);
@@ -365,28 +365,13 @@ async function runDesktopJourney() {
   await delay(260);
   check(
     "mid-progress reload offers resume and preserves checkpoint",
-    await evaluate(`document.querySelector("#stageHeading").textContent.includes("接着上次继续") && document.querySelector("#sysStatus").textContent.includes("1 / 5") && document.querySelector("#updateProgress").getAttribute("aria-valuenow") === "20"`),
+    await evaluate(`document.querySelector("#stageHeading").textContent.includes("接着上次继续") && document.querySelector("#sysStatus").textContent.includes("1 / 6") && document.querySelector("#updateProgress").getAttribute("aria-valuenow") === "17"`),
   );
   await click("#resumeUpdate");
-  await waitFor(`document.querySelector("#openPatchMemories")`);
+  await waitFor(`document.querySelector("#likeButton")`);
   await delay(280);
-  check("resume continues at memory patch with progress intact", await evaluate(`document.querySelector("#updateProgress").getAttribute("aria-valuenow") === "20" && document.querySelector('[data-patch="1"]').dataset.state === "active"`));
-  check("new stage focus moves to its primary control", (await evaluate(`document.activeElement?.id`)) === "openPatchMemories");
-
-  await click("#openPatchMemories");
-  await waitFor(`document.querySelector("#memoryDialog").open`);
-  await cdp.send("Page.captureScreenshot", { format: "png", fromSurface: true });
-  await waitFor(`document.querySelector("#memoryDialog").classList.contains("is-visible")`);
-  await delay(300);
-  check(
-    "memory patch opens gallery and completes without viewing every photo",
-    await evaluate(`document.querySelector("#updateProgress").getAttribute("aria-valuenow") === "40" && !document.querySelector("#memoryDialogFooter").hidden && document.querySelector("#nextFromMemories").disabled === false && document.querySelector("#memoryCounter").textContent === "01 / 04"`),
-  );
-  await screenshot("desktop-03-memory-patch");
-  await click("#nextFromMemories");
-  await waitFor(`!document.querySelector("#memoryDialog").open && document.querySelector("#likeButton")`);
-  await delay(280);
-  check("memory gallery CTA enters the next patch directly", await evaluate(`document.querySelector("#updateProgress").getAttribute("aria-valuenow") === "40" && document.querySelector('[data-patch="2"]').dataset.state === "active"`));
+  check("resume continues at the like patch with progress intact", await evaluate(`document.querySelector("#updateProgress").getAttribute("aria-valuenow") === "17" && document.querySelector('[data-patch="1"]').dataset.state === "active"`));
+  check("new stage focus moves to its primary control", (await evaluate(`document.activeElement?.id`)) === "likeButton");
   await screenshot("desktop-03-like");
 
   await click("#likeButton");
@@ -399,12 +384,28 @@ async function runDesktopJourney() {
     "three taps fill all hearts",
     await evaluate(`document.querySelectorAll(".heart-token.is-filled").length === 3 && document.querySelector("#likeCount").textContent.trim() === "3 / 3"`),
   );
-  check("like patch advances progress to 60%", await evaluate(`document.querySelector("#updateProgress").getAttribute("aria-valuenow") === "60"`));
+  check("like patch advances progress to 33%", await evaluate(`document.querySelector("#updateProgress").getAttribute("aria-valuenow") === "33"`));
 
   await waitFor(`document.querySelector("#nextPatchButton")`);
   await click("#nextPatchButton");
-  await waitFor(`document.querySelector("#shineRange")`);
+  await waitFor(`document.querySelector("#openPatchMemories")`);
   await delay(280);
+  check("like patch enters the memory patch next", await evaluate(`document.querySelector("#updateProgress").getAttribute("aria-valuenow") === "33" && document.querySelector('[data-patch="2"]').dataset.state === "active"`));
+
+  await click("#openPatchMemories");
+  await waitFor(`document.querySelector("#memoryDialog").open`);
+  await cdp.send("Page.captureScreenshot", { format: "png", fromSurface: true });
+  await waitFor(`document.querySelector("#memoryDialog").classList.contains("is-visible")`);
+  await delay(300);
+  check(
+    "memory patch opens gallery and completes without viewing every photo",
+    await evaluate(`document.querySelector("#updateProgress").getAttribute("aria-valuenow") === "50" && !document.querySelector("#memoryDialogFooter").hidden && document.querySelector("#nextFromMemories").disabled === false && document.querySelector("#memoryCounter").textContent === "01 / 17"`),
+  );
+  await screenshot("desktop-03-memory-patch");
+  await click("#nextFromMemories");
+  await waitFor(`!document.querySelector("#memoryDialog").open && document.querySelector("#shineRange")`);
+  await delay(280);
+  check("memory gallery CTA enters the smile patch directly", await evaluate(`document.querySelector("#updateProgress").getAttribute("aria-valuenow") === "50" && document.querySelector('[data-patch="3"]').dataset.state === "active"`));
   await auditAccessibleNames("desktop shine stage");
   await screenshot("desktop-04-shine");
 
@@ -415,26 +416,153 @@ async function runDesktopJourney() {
   );
   await setRange("#shineRange", 100);
   await waitFor(`document.querySelector("#shineControl")?.classList.contains("is-bright")`);
-  check("reaching 100% completes smile patch", await evaluate(`document.querySelector("#updateProgress").getAttribute("aria-valuenow") === "80" && document.querySelector("#shineRange").disabled`));
+  check("reaching 100% completes smile patch", await evaluate(`document.querySelector("#updateProgress").getAttribute("aria-valuenow") === "67" && document.querySelector("#shineRange").disabled`));
 
   await waitFor(`document.querySelector("#nextPatchButton")`);
   await click("#nextPatchButton");
-  await waitFor(`document.querySelector("#unlockButton")`);
+  await waitFor(`document.querySelector('[data-tidy-close="0"]')`);
   await delay(280);
-  await screenshot("desktop-05-cake-sealed");
-  await click("#unlockButton");
-  await waitFor(`document.querySelector("#cakeScene")?.classList.contains("is-free")`);
+  const tidyOpen = await evaluate(`(() => {
+    const desk = document.querySelector("#tidyDesk").getBoundingClientRect();
+    return {
+      progress: document.querySelector("#updateProgress").getAttribute("aria-valuenow"),
+      active: document.querySelector('[data-patch="4"]').dataset.state,
+      closes: document.querySelectorAll("[data-tidy-close]").length,
+      focus: document.activeElement?.dataset.tidyClose,
+      desk: { width: desk.width, height: desk.height }
+    };
+  })()`);
   check(
-    "cake seal opens and announces switch state",
-    await evaluate(`document.querySelector("#unlockButton").getAttribute("aria-checked") === "true" && document.querySelector("#updateProgress").getAttribute("aria-valuenow") === "100"`),
+    "tidy patch opens as a mini desktop with three pressure windows",
+    tidyOpen.progress === "67" && tidyOpen.active === "active" && tidyOpen.closes === 3 && tidyOpen.focus === "0" && tidyOpen.desk.width >= 760 && tidyOpen.desk.height >= 340,
+    JSON.stringify(tidyOpen),
   );
+  await screenshot("desktop-05-tidy-open");
+  await click('[data-tidy-close="0"]');
+  await delay(90);
+  check(
+    "minimizing the first window lowers memory use and advances focus",
+    await evaluate(`document.querySelectorAll(".tidy-window.is-minimized").length === 1 && document.querySelector("#tidyMemoryLabel").textContent === "内存被占了 48%" && document.activeElement?.dataset.tidyClose === "1"`),
+  );
+  await click('[data-tidy-close="1"]');
+  await delay(90);
+  await click('[data-tidy-close="2"]');
+  await waitFor(`document.querySelector("#tidyDesk")?.classList.contains("is-clear")`);
+  await delay(430);
+  const tidyClear = await evaluate(`(() => {
+    const desk = document.querySelector("#tidyDesk").getBoundingClientRect();
+    const happy = document.querySelector("#tidyHappyWindow").getBoundingClientRect();
+    const taskbar = document.querySelector(".tidy-taskbar").getBoundingClientRect();
+    return {
+      hidden: document.querySelectorAll("[data-tidy-window][aria-hidden='true']").length,
+      memory: document.querySelector("#tidyMemoryLabel").textContent,
+      progress: document.querySelector("#updateProgress").getAttribute("aria-valuenow"),
+      happy: { width: happy.width, height: happy.height, top: happy.top, bottom: happy.bottom },
+      desk: { width: desk.width, height: desk.height, top: desk.top },
+      taskbarTop: taskbar.top
+    };
+  })()`);
+  check(
+    "minimizing all three windows maximizes the happy window over the desktop",
+    tidyClear.hidden === 3 &&
+      tidyClear.memory === "留给快乐 100%" &&
+      tidyClear.progress === "83" &&
+      tidyClear.happy.width >= tidyClear.desk.width - 8 &&
+      tidyClear.happy.height >= tidyClear.desk.height - 48 &&
+      Math.abs(tidyClear.happy.top - tidyClear.desk.top) <= 4 &&
+      Math.abs(tidyClear.happy.bottom - tidyClear.taskbarTop) <= 4,
+    JSON.stringify(tidyClear),
+  );
+  await screenshot("desktop-05-tidy-clear");
+  await waitFor(`document.querySelector("#nextPatchButton")`);
+  await click("#nextPatchButton");
+  await waitFor(`document.querySelector("#wishButton")`);
+  await delay(280);
+  await screenshot("desktop-05-wish-lit");
+  const wishArmed = await evaluate(`(() => {
+    const before = {
+      buttonDisabled: document.querySelector("#wishButton").disabled,
+      options: document.querySelectorAll('input[name="wishChoice"]').length,
+      patchMode: document.querySelector("#app").dataset.patch,
+      receiptHidden: document.querySelector("#wishReceipt").hidden
+    };
+    const radio = document.querySelector('input[name="wishChoice"][value="好运常伴"]');
+    radio.focus();
+    radio.click();
+    return {
+      before,
+      after: {
+        checked: radio.checked,
+        buttonDisabled: document.querySelector("#wishButton").disabled,
+        buttonLabel: document.querySelector("#wishButtonLabel").textContent,
+        ribbon: document.querySelector("#wishRibbon").textContent,
+        armed: document.querySelector("#wishScene").classList.contains("has-wish")
+      }
+    };
+  })()`);
+  check(
+    "wish patch starts in launch-console mode and requires choosing a wish star",
+    wishArmed.before.buttonDisabled &&
+      wishArmed.before.options === 3 &&
+      wishArmed.before.patchMode === "wish" &&
+      wishArmed.before.receiptHidden &&
+      wishArmed.after.checked &&
+      !wishArmed.after.buttonDisabled &&
+      wishArmed.after.armed &&
+      wishArmed.after.buttonLabel.includes("发射愿望"),
+    JSON.stringify(wishArmed),
+  );
+  await cdp.send("Page.captureScreenshot", { format: "png", fromSurface: true });
+  await delay(180);
+  await screenshot("desktop-05-wish-armed");
+  const swipeResult = await evaluate(`(() => {
+    const scene = document.querySelector("#wishScene");
+    const flames = [...document.querySelectorAll(".wish-flame")];
+    const fire = (type, x, y) => scene.dispatchEvent(new PointerEvent(type, {
+      bubbles: true,
+      cancelable: true,
+      pointerId: 17,
+      pointerType: "touch",
+      isPrimary: true,
+      clientX: x,
+      clientY: y,
+      button: type === "pointerdown" ? 0 : -1,
+      buttons: type === "pointerup" ? 0 : 1
+    }));
+    flames.slice(0, 2).forEach((flame) => {
+      const rect = flame.getBoundingClientRect();
+      fire("pointermove", rect.left + rect.width / 2, rect.top + rect.height / 2);
+    });
+    const first = flames[0].getBoundingClientRect();
+    fire("pointerdown", first.left + first.width / 2, first.top + first.height / 2);
+    const second = flames[1].getBoundingClientRect();
+    fire("pointermove", second.left + second.width / 2, second.top + second.height / 2);
+    fire("pointerup", second.left + second.width / 2, second.top + second.height / 2);
+    return {
+      out: document.querySelectorAll(".wish-candle.is-out").length,
+      hint: document.querySelector("#wishHint").textContent,
+      progress: document.querySelector("#updateProgress").getAttribute("aria-valuenow")
+    };
+  })()`);
+  check(
+    "swiping across candle flames extinguishes them one by one",
+    swipeResult.out === 2 && swipeResult.hint.includes("还剩 1 簇") && swipeResult.progress === "83",
+    JSON.stringify(swipeResult),
+  );
+  await click("#wishButton");
+  await waitFor(`document.querySelector("#wishScene")?.classList.contains("is-wished")`);
+  check(
+    "wish button finishes remaining candles and announces completion",
+    await evaluate(`document.querySelectorAll(".wish-candle.is-out").length === 3 && document.querySelector("#wishButton").disabled && document.querySelector("#wishButtonLabel").textContent === "愿望已升空" && !document.querySelector("#wishReceipt").hidden && document.querySelector("#wishReceiptTitle").textContent === "好运常伴" && document.querySelector("#updateProgress").getAttribute("aria-valuenow") === "100"`),
+  );
+  await screenshot("desktop-05-wish-done");
 
   await waitFor(`document.querySelector("#nextPatchButton")`);
-  check("cake result stays visible before restart", await evaluate(`document.querySelector("#restartButton") === null && document.querySelector("#nextPatchButton").textContent.includes("去重启")`));
+  check("wish result stays visible before restart", await evaluate(`document.querySelector("#restartButton") === null && document.querySelector("#nextPatchButton").textContent.includes("去重启")`));
   await click("#nextPatchButton");
   await waitFor(`document.querySelector("#restartButton")`);
   await delay(280);
-  check("all five patches are marked done", await evaluate(`document.querySelectorAll('.patch-item[data-state="done"]').length === 5 && document.querySelector("#railCounter").textContent.trim() === "5 / 5"`));
+  check("all six patches are marked done", await evaluate(`document.querySelectorAll('.patch-item[data-state="done"]').length === 6 && document.querySelector("#railCounter").textContent.trim() === "6 / 6"`));
   await screenshot("desktop-06-ready");
 
   await click("#restartButton");
@@ -444,7 +572,7 @@ async function runDesktopJourney() {
   check("finale has celebratory confetti", (await evaluate(`document.querySelectorAll(".confetti-piece").length`)) === 40);
   check(
     "completion is persisted with versioned state",
-    await evaluate(`(() => { const value = JSON.parse(localStorage.getItem(${JSON.stringify(storageKey)})); return value.version === 2 && value.phase === "finale" && value.completedCount === 5; })()`),
+    await evaluate(`(() => { const value = JSON.parse(localStorage.getItem(${JSON.stringify(storageKey)})); return value.version === 4 && value.phase === "finale" && value.completedCount === 6 && value.wishChoice === "好运常伴"; })()`),
   );
   await assertNoHorizontalOverflow("desktop finale");
   await auditAccessibleNames("desktop finale");
@@ -464,6 +592,15 @@ async function runDesktopJourney() {
   await waitFor(`!document.querySelector("#patchLogDialog").open`);
   check("patch log returns focus to its badge", (await evaluate(`document.activeElement?.dataset.revisit`)) === "0");
 
+  await evaluate(`document.querySelector('.installed-chip[data-revisit="5"]').focus(); document.querySelector('.installed-chip[data-revisit="5"]').click();`);
+  await waitFor(`document.querySelector("#patchLogDialog").open`);
+  check(
+    "wish installation log remembers the chosen wish",
+    await evaluate(`document.querySelector("#logDialogTitle").textContent === "许愿吹蜡烛" && document.querySelector("#logDialogLead").textContent.includes("「好运常伴」")`),
+  );
+  await pressKey("Escape", "Escape", 27);
+  await waitFor(`!document.querySelector("#patchLogDialog").open`);
+
   await evaluate(`document.querySelector("#openMemories").focus(); document.querySelector("#openMemories").click();`);
   await waitFor(`document.querySelector("#memoryDialog").open`);
   await cdp.send("Page.captureScreenshot", { format: "png", fromSurface: true });
@@ -478,26 +615,76 @@ async function runDesktopJourney() {
       src: image.getAttribute("src"),
       loaded: image.complete && image.naturalWidth > 0,
       footerHidden: document.querySelector("#memoryDialogFooter").hidden,
-      orientation: document.querySelector("#memoryPhotoFrame").dataset.orientation
+      orientation: document.querySelector("#memoryPhotoFrame").dataset.orientation,
+      filmstripScrolls: document.querySelector("#memoryFilmstrip").scrollWidth > document.querySelector("#memoryFilmstrip").clientWidth + 20,
+      thumbFit: getComputedStyle(document.querySelector(".memory-thumb img")).objectFit
     };
   })()`);
   check(
     "photo memory dialog opens with first memory and thumbnails",
-    memoryInitial.modal && memoryInitial.thumbs === 4 && memoryInitial.counter === "01 / 04" && memoryInitial.loaded && memoryInitial.src.includes("01-sunset.svg") && memoryInitial.footerHidden,
+    memoryInitial.modal && memoryInitial.thumbs === 17 && memoryInitial.counter === "01 / 17" && memoryInitial.loaded && memoryInitial.src.includes("01.jpg") && memoryInitial.footerHidden && memoryInitial.filmstripScrolls && memoryInitial.thumbFit === "contain",
     JSON.stringify(memoryInitial),
   );
   await screenshot("desktop-12-memory");
+
+  const actualMemoryFits = [];
+  for (let index = 0; index < 17; index += 1) {
+    await evaluate(`document.querySelector('.memory-thumb[data-memory-index="${index}"]').click()`);
+    const sequence = String(index + 1).padStart(2, "0");
+    await waitFor(`document.querySelector("#memoryCounter").textContent.startsWith("${sequence} /")`);
+    await waitFor(`(() => {
+      const image = document.querySelector("#memoryImage");
+      const frame = document.querySelector("#memoryPhotoFrame");
+      if (!image.complete || !image.naturalWidth) return false;
+      const frameRect = frame.getBoundingClientRect();
+      return frameRect.width > 0 && frameRect.height > 0 && Math.abs(frameRect.width / frameRect.height - image.naturalWidth / image.naturalHeight) < 0.03;
+    })()`);
+    actualMemoryFits.push(
+      await evaluate(`(() => {
+        const image = document.querySelector("#memoryImage");
+        const frame = document.querySelector("#memoryPhotoFrame");
+        const rect = frame.getBoundingClientRect();
+        return {
+          sequence: "${sequence}",
+          natural: image.naturalWidth + "x" + image.naturalHeight,
+          frame: Math.round(rect.width) + "x" + Math.round(rect.height),
+          orientation: frame.dataset.orientation
+        };
+      })()`),
+    );
+  }
+  check(
+    "every configured photo matches its rendered frame ratio",
+    actualMemoryFits.length === 17,
+    actualMemoryFits.map((item) => `${item.sequence}:${item.natural}→${item.frame}`).join(" | "),
+  );
+  check(
+    "memories 05 and 06 are stored and rendered upright as portrait photos",
+    ["05", "06"].every((sequence) => {
+      const memory = actualMemoryFits.find((item) => item.sequence === sequence);
+      return memory?.orientation === "portrait" && Number(memory.natural.split("x")[1]) > Number(memory.natural.split("x")[0]);
+    }),
+    ["05", "06"].map((sequence) => {
+      const memory = actualMemoryFits.find((item) => item.sequence === sequence);
+      return `${sequence}:${memory?.natural}`;
+    }).join(" | "),
+  );
+  await evaluate(`document.querySelector('.memory-thumb[data-memory-index="8"]').click()`);
+  await waitFor(`document.querySelector("#memoryCounter").textContent.startsWith("09 /")`);
+  await screenshot("desktop-13-memory-portrait");
+  await evaluate(`document.querySelector('.memory-thumb[data-memory-index="0"]').click()`);
+  await waitFor(`document.querySelector("#memoryCounter").textContent.startsWith("01 /")`);
 
   await evaluate(`document.querySelector("#memoryImage").src = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='720' height='1280'%3E%3Crect width='720' height='1280' fill='%23f06955'/%3E%3C/svg%3E"`);
   await waitFor(`document.querySelector("#memoryPhotoFrame").dataset.orientation === "portrait"`);
   const portraitFit = await evaluate(`(() => {
     const frame = document.querySelector("#memoryPhotoFrame");
     const rect = frame.getBoundingClientRect();
-    return { orientation: frame.dataset.orientation, ratio: rect.width / rect.height };
+    return { orientation: frame.dataset.orientation, ratio: rect.width / rect.height, height: rect.height };
   })()`);
   check(
     "9:16 portrait photo fits the gallery frame without cropping",
-    portraitFit.orientation === "portrait" && Math.abs(portraitFit.ratio - 9 / 16) < 0.03,
+    portraitFit.orientation === "portrait" && Math.abs(portraitFit.ratio - 9 / 16) < 0.03 && portraitFit.height >= 510,
     JSON.stringify(portraitFit),
   );
   await evaluate(`document.querySelector("#memoryImage").src = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1280' height='720'%3E%3Crect width='1280' height='720' fill='%2396d9c2'/%3E%3C/svg%3E"`);
@@ -517,23 +704,23 @@ async function runDesktopJourney() {
   await delay(120);
   check(
     "ArrowRight advances memory and updates live caption",
-    await evaluate(`document.querySelector("#memoryCounter").textContent === "02 / 04" && document.querySelector("#memoryTitle").textContent.includes("甜甜") && document.querySelector('.memory-thumb[data-memory-index="1"]').classList.contains("is-active")`),
+    await evaluate(`document.querySelector("#memoryCounter").textContent === "02 / 17" && document.querySelector("#memoryTitle").textContent.includes("日常") && document.querySelector('.memory-thumb[data-memory-index="1"]').classList.contains("is-active")`),
   );
   await pressKey("End", "End", 35);
   await delay(100);
-  check("End jumps to the last memory", await evaluate(`document.querySelector("#memoryCounter").textContent === "04 / 04"`));
+  check("End jumps to the last memory", await evaluate(`document.querySelector("#memoryCounter").textContent === "17 / 17"`));
   await evaluate(`(() => {
     const frame = document.querySelector("#memoryPhotoFrame");
     frame.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true, pointerId: 9, pointerType: "touch", clientX: 320, clientY: 300, button: 0 }));
     frame.dispatchEvent(new PointerEvent("pointerup", { bubbles: true, pointerId: 9, pointerType: "touch", clientX: 210, clientY: 304, button: 0 }));
   })()`);
   await delay(100);
-  check("swiping left wraps to the first memory", await evaluate(`document.querySelector("#memoryCounter").textContent === "01 / 04"`));
+  check("swiping left wraps to the first memory", await evaluate(`document.querySelector("#memoryCounter").textContent === "01 / 17"`));
   await evaluate(`document.querySelector('.memory-thumb[data-memory-index="2"]').click()`);
   await delay(100);
   check(
     "thumbnail selects its memory",
-    await evaluate(`document.querySelector("#memoryCounter").textContent === "03 / 04" && document.querySelector("#memoryTitle").textContent.includes("路灯")`),
+    await evaluate(`document.querySelector("#memoryCounter").textContent === "03 / 17" && document.querySelector("#memoryTitle").textContent.includes("认真记下")`),
   );
   await pressKey("Escape", "Escape", 27);
   await waitFor(`!document.querySelector("#memoryDialog").open && !document.documentElement.classList.contains("has-dialog")`);
@@ -675,7 +862,17 @@ async function runMobileJourney() {
   await pointerHold("#hugButton", 1120);
   await waitFor(`document.querySelector("#nextPatchButton")`);
   await click("#nextPatchButton");
+  await waitFor(`document.querySelector("#likeButton")`);
+  await delay(220);
+  await click("#likeButton");
+  await delay(70);
+  await click("#likeButton");
+  await delay(70);
+  await click("#likeButton");
+  await waitFor(`document.querySelector("#nextPatchButton")`);
+  await click("#nextPatchButton");
   await waitFor(`document.querySelector("#openPatchMemories")`);
+  await delay(160);
   await click("#openPatchMemories");
   await waitFor(`document.querySelector("#memoryDialog").open`);
   await cdp.send("Page.captureScreenshot", { format: "png", fromSurface: true });
@@ -695,32 +892,91 @@ async function runMobileJourney() {
   })()`);
   check(
     "mobile memory patch can continue immediately without viewing every photo",
-    mobilePatchMemory.footerVisible && mobilePatchMemory.label === "进入下一个补丁" && mobilePatchMemory.counter === "01 / 04" && mobilePatchMemory.nextHeight >= 44 && mobilePatchMemory.progress === "40",
+    mobilePatchMemory.footerVisible && mobilePatchMemory.label === "进入下一个补丁" && mobilePatchMemory.counter === "01 / 17" && mobilePatchMemory.nextHeight >= 44 && mobilePatchMemory.progress === "50",
     JSON.stringify(mobilePatchMemory),
   );
-  await screenshot("mobile-03-memory-patch");
+  await screenshot("mobile-04-memory-patch");
   await click("#closeMemories");
   await waitFor(`!document.querySelector("#memoryDialog").open && !document.documentElement.classList.contains("has-dialog") && document.querySelector("#nextPatchButton")`);
-  check("closing memory patch early still leaves the next patch available", await evaluate(`!document.querySelector("#nextPatchButton").disabled && document.querySelector("#memoryCounter").textContent === "01 / 04"`));
-  await click("#nextPatchButton");
-  await waitFor(`document.querySelector("#likeButton")`);
-  await delay(220);
-  await click("#likeButton");
-  await delay(70);
-  await click("#likeButton");
-  await delay(70);
-  await click("#likeButton");
-  await waitFor(`document.querySelector("#nextPatchButton")`);
+  check("closing memory patch early still leaves the next patch available", await evaluate(`!document.querySelector("#nextPatchButton").disabled && document.querySelector("#memoryCounter").textContent === "01 / 17"`));
   await click("#nextPatchButton");
   await waitFor(`document.querySelector("#shineRange")`);
   await delay(220);
   await setRange("#shineRange", 100);
   await waitFor(`document.querySelector("#nextPatchButton")`);
   await click("#nextPatchButton");
-  await waitFor(`document.querySelector("#unlockButton")`);
+  await waitFor(`document.querySelector('[data-tidy-close="0"]')`);
   await delay(220);
-  await screenshot("mobile-03-cake");
-  await click("#unlockButton");
+  const mobileTidy = await evaluate(`(() => ({
+    overflowX: document.documentElement.scrollWidth - innerWidth,
+    buttons: [...document.querySelectorAll("[data-tidy-close]")].map((button) => {
+      const rect = button.getBoundingClientRect();
+      return { width: rect.width, height: rect.height };
+    })
+  }))()`);
+  check(
+    "mobile tidy patch fits the viewport with 44px minimize controls",
+    mobileTidy.overflowX === 0 && mobileTidy.buttons.length === 3 && mobileTidy.buttons.every((rect) => rect.width >= 44 && rect.height >= 44),
+    JSON.stringify(mobileTidy),
+  );
+  await screenshot("mobile-05-tidy-open");
+  await click('[data-tidy-close="0"]');
+  await delay(70);
+  await click('[data-tidy-close="1"]');
+  await delay(70);
+  await click('[data-tidy-close="2"]');
+  await waitFor(`document.querySelector("#tidyDesk")?.classList.contains("is-clear")`);
+  await delay(430);
+  const mobileTidyClear = await evaluate(`(() => {
+    const desk = document.querySelector("#tidyDesk").getBoundingClientRect();
+    const happy = document.querySelector("#tidyHappyWindow").getBoundingClientRect();
+    const taskbar = document.querySelector(".tidy-taskbar").getBoundingClientRect();
+    return {
+      happy: { width: happy.width, height: happy.height, top: happy.top, bottom: happy.bottom },
+      desk: { width: desk.width, height: desk.height, top: desk.top },
+      taskbarTop: taskbar.top,
+      overflowX: document.documentElement.scrollWidth - innerWidth
+    };
+  })()`);
+  check(
+    "mobile happy window maximizes cleanly over the mini desktop",
+    mobileTidyClear.overflowX === 0 &&
+      mobileTidyClear.happy.width >= mobileTidyClear.desk.width - 8 &&
+      mobileTidyClear.happy.height >= mobileTidyClear.desk.height - 48 &&
+      Math.abs(mobileTidyClear.happy.top - mobileTidyClear.desk.top) <= 4 &&
+      Math.abs(mobileTidyClear.happy.bottom - mobileTidyClear.taskbarTop) <= 4,
+    JSON.stringify(mobileTidyClear),
+  );
+  await screenshot("mobile-05-tidy-clear");
+  await waitFor(`document.querySelector("#nextPatchButton")`);
+  await click("#nextPatchButton");
+  await waitFor(`document.querySelector("#wishButton")`);
+  await delay(220);
+  check(
+    "mobile wish launch starts by asking for a wish star",
+    await evaluate(`document.querySelector("#wishButton").disabled && document.querySelectorAll('input[name="wishChoice"]').length === 3 && !document.querySelector("#wishScene").classList.contains("has-wish")`),
+  );
+  await screenshot("mobile-06-wish-lit");
+  await evaluate(`(() => {
+    const radio = document.querySelector('input[name="wishChoice"][value="万事顺遂"]');
+    radio.focus();
+    radio.click();
+  })()`);
+  await cdp.send("Page.captureScreenshot", { format: "png", fromSurface: true });
+  await delay(180);
+  check(
+    "mobile wish selection arms the launch button and wish payload",
+    await evaluate(`!document.querySelector("#wishButton").disabled && document.querySelector("#wishScene").classList.contains("has-wish") && document.querySelector("#wishRibbon").textContent === "愿望星已装填"`),
+  );
+  await screenshot("mobile-06-wish-armed");
+  await click("#wishButton");
+  await waitFor(`document.querySelector("#wishScene")?.classList.contains("is-wished")`);
+  await delay(80);
+  check(
+    "mobile wish completion reveals a personalized receipt",
+    await evaluate(`!document.querySelector("#wishReceipt").hidden && document.querySelector("#wishReceiptTitle").textContent === "万事顺遂" && document.querySelector("#wishHint").textContent.includes("万事顺遂")`),
+  );
+  await screenshot("mobile-06-wish-done");
   await waitFor(`document.querySelector("#nextPatchButton")`);
   await click("#nextPatchButton");
   await waitFor(`document.querySelector("#restartButton")`);
@@ -777,13 +1033,14 @@ async function runMobileJourney() {
       dialog: { left: dialog.left, right: dialog.right, top: dialog.top, bottom: dialog.bottom },
       navs,
       thumbs: document.querySelectorAll(".memory-thumb").length,
+      filmstripScrolls: document.querySelector("#memoryFilmstrip").scrollWidth > document.querySelector("#memoryFilmstrip").clientWidth + 20,
       loaded: image.complete && image.naturalWidth > 0,
       counter: document.querySelector("#memoryCounter").textContent
     };
   })()`);
   check(
     "mobile memory gallery fits viewport with accessible controls",
-    mobileMemory.dialog.left >= 0 && mobileMemory.dialog.right <= 390 && mobileMemory.dialog.top >= 0 && mobileMemory.dialog.bottom <= 844 && mobileMemory.thumbs === 4 && mobileMemory.loaded && mobileMemory.navs.every((rect) => rect.width >= 44 && rect.height >= 44),
+    mobileMemory.dialog.left >= 0 && mobileMemory.dialog.right <= 390 && mobileMemory.dialog.top >= 0 && mobileMemory.dialog.bottom <= 844 && mobileMemory.thumbs === 17 && mobileMemory.filmstripScrolls && mobileMemory.loaded && mobileMemory.navs.every((rect) => rect.width >= 44 && rect.height >= 44),
     JSON.stringify(mobileMemory),
   );
   await screenshot("mobile-07-memory");
@@ -791,11 +1048,53 @@ async function runMobileJourney() {
   await waitFor(`!document.querySelector("#memoryDialog").open && !document.documentElement.classList.contains("has-dialog")`);
 }
 
+async function runNarrowWishCheck() {
+  await configureViewport({ width: 320, height: 568, mobile: true });
+  await navigateFresh();
+  const storageKey = await evaluate(`document.querySelector("#app").dataset.storageKey`);
+  await evaluate(`localStorage.setItem(${JSON.stringify(storageKey)}, JSON.stringify({ version: 4, phase: "patchComplete", currentPatch: 4, completedCount: 5 }))`);
+  await cdp.send("Page.reload", { ignoreCache: true });
+  await waitFor(`document.querySelector("#resumeUpdate")`);
+  await click("#resumeUpdate");
+  await waitFor(`document.querySelector("#wishButton")`);
+  await delay(220);
+  const narrow = await evaluate(`(() => {
+    const scene = document.querySelector("#wishScene").getBoundingClientRect();
+    const options = [...document.querySelectorAll(".wish-option-face")].map((el) => {
+      const rect = el.getBoundingClientRect();
+      return { left: rect.left, right: rect.right, height: rect.height };
+    });
+    const button = document.querySelector("#wishButton").getBoundingClientRect();
+    return {
+      viewport: innerWidth,
+      overflowX: document.documentElement.scrollWidth - innerWidth,
+      scene: { left: scene.left, right: scene.right, width: scene.width },
+      options,
+      button: { left: button.left, right: button.right, height: button.height }
+    };
+  })()`);
+  check(
+    "320px wish launch layout has no overflow and keeps touch targets usable",
+    narrow.overflowX === 0 &&
+      narrow.options.length === 3 &&
+      narrow.options.every((rect) => rect.left >= narrow.scene.left && rect.right <= narrow.scene.right && rect.height >= 44) &&
+      narrow.button.left >= 0 &&
+      narrow.button.right <= narrow.viewport &&
+      narrow.button.height >= 44,
+    JSON.stringify(narrow),
+  );
+  await screenshot("mobile-320-wish-lit");
+  await evaluate(`document.querySelector('input[name="wishChoice"][value="好运常伴"]').click()`);
+  await cdp.send("Page.captureScreenshot", { format: "png", fromSurface: true });
+  await delay(180);
+  await screenshot("mobile-320-wish-armed");
+}
+
 async function runCompactDesktopCheck() {
   await configureViewport({ width: 1440, height: 900, mobile: false });
   await navigateFresh();
   const storageKey = await evaluate(`document.querySelector("#app").dataset.storageKey`);
-  await evaluate(`localStorage.setItem(${JSON.stringify(storageKey)}, JSON.stringify({ version: 2, phase: "finale", completedCount: 5, drawnCoupons: ["hug"], couponDeck: ["dessert", "boss"] }))`);
+  await evaluate(`localStorage.setItem(${JSON.stringify(storageKey)}, JSON.stringify({ version: 4, phase: "finale", completedCount: 6, drawnCoupons: ["hug"], couponDeck: ["dessert", "boss"] }))`);
   await cdp.send("Page.reload", { ignoreCache: true });
   await waitFor(`document.querySelector("#app").dataset.phase === "finale" && document.querySelector("#finaleTitle")`);
   await delay(260);
@@ -843,6 +1142,7 @@ async function runReducedMotionCheck() {
 try {
   await runDesktopJourney();
   await runMobileJourney();
+  await runNarrowWishCheck();
   await runCompactDesktopCheck();
   await runReducedMotionCheck();
   check("no console or runtime errors", runtimeErrors.length === 0, runtimeErrors.join(" | "));

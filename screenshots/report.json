@@ -1,10 +1,10 @@
 {
   "origin": "http://127.0.0.1:4188/",
-  "passed": 84,
+  "passed": 99,
   "failed": 0,
   "results": [
     {
-      "name": "desktop intro is visible with five update patches",
+      "name": "desktop intro is visible with six update patches",
       "pass": true,
       "detail": ""
     },
@@ -79,7 +79,7 @@
       "detail": ""
     },
     {
-      "name": "resume continues at memory patch with progress intact",
+      "name": "resume continues at the like patch with progress intact",
       "pass": true,
       "detail": ""
     },
@@ -89,22 +89,27 @@
       "detail": ""
     },
     {
-      "name": "memory patch opens gallery and completes without viewing every photo",
-      "pass": true,
-      "detail": ""
-    },
-    {
-      "name": "memory gallery CTA enters the next patch directly",
-      "pass": true,
-      "detail": ""
-    },
-    {
       "name": "three taps fill all hearts",
       "pass": true,
       "detail": ""
     },
     {
-      "name": "like patch advances progress to 60%",
+      "name": "like patch advances progress to 33%",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "like patch enters the memory patch next",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "memory patch opens gallery and completes without viewing every photo",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "memory gallery CTA enters the smile patch directly",
       "pass": true,
       "detail": ""
     },
@@ -134,17 +139,42 @@
       "detail": ""
     },
     {
-      "name": "cake seal opens and announces switch state",
+      "name": "tidy patch opens as a mini desktop with three pressure windows",
+      "pass": true,
+      "detail": "{\"progress\":\"67\",\"active\":\"active\",\"closes\":3,\"focus\":\"0\",\"desk\":{\"width\":934,\"height\":352}}"
+    },
+    {
+      "name": "minimizing the first window lowers memory use and advances focus",
       "pass": true,
       "detail": ""
     },
     {
-      "name": "cake result stays visible before restart",
+      "name": "minimizing all three windows maximizes the happy window over the desktop",
+      "pass": true,
+      "detail": "{\"hidden\":3,\"memory\":\"留给快乐 100%\",\"progress\":\"83\",\"happy\":{\"width\":930,\"height\":308,\"top\":419.5,\"bottom\":727.5},\"desk\":{\"width\":934,\"height\":352,\"top\":417.5},\"taskbarTop\":727.5}"
+    },
+    {
+      "name": "wish patch starts in launch-console mode and requires choosing a wish star",
+      "pass": true,
+      "detail": "{\"before\":{\"buttonDisabled\":true,\"options\":3,\"patchMode\":\"wish\",\"receiptHidden\":true},\"after\":{\"checked\":true,\"buttonDisabled\":false,\"buttonLabel\":\"吹灭烛光，发射愿望\",\"ribbon\":\"愿望星已装填\",\"armed\":true}}"
+    },
+    {
+      "name": "swiping across candle flames extinguishes them one by one",
+      "pass": true,
+      "detail": "{\"out\":2,\"hint\":\"还剩 1 簇烛光，继续划过烛光，或者点下面的按钮。\",\"progress\":\"83\"}"
+    },
+    {
+      "name": "wish button finishes remaining candles and announces completion",
       "pass": true,
       "detail": ""
     },
     {
-      "name": "all five patches are marked done",
+      "name": "wish result stays visible before restart",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "all six patches are marked done",
       "pass": true,
       "detail": ""
     },
@@ -199,14 +229,29 @@
       "detail": ""
     },
     {
+      "name": "wish installation log remembers the chosen wish",
+      "pass": true,
+      "detail": ""
+    },
+    {
       "name": "photo memory dialog opens with first memory and thumbnails",
       "pass": true,
-      "detail": "{\"modal\":true,\"thumbs\":4,\"counter\":\"01 / 04\",\"title\":\"落日把海面染成橘色\",\"src\":\"./assets/memories/01-sunset.svg\",\"loaded\":true,\"footerHidden\":true,\"orientation\":\"landscape\"}"
+      "detail": "{\"modal\":true,\"thumbs\":17,\"counter\":\"01 / 17\",\"title\":\"把这一刻收好\",\"src\":\"./assets/memories/01.jpg\",\"loaded\":true,\"footerHidden\":true,\"orientation\":\"landscape\",\"filmstripScrolls\":true,\"thumbFit\":\"contain\"}"
+    },
+    {
+      "name": "every configured photo matches its rendered frame ratio",
+      "pass": true,
+      "detail": "01:1600x1066→690x460 | 02:1600x1066→690x460 | 03:1600x1066→689x459 | 04:1600x1069→686x459 | 05:1066x1600→346x520 | 06:1066x1600→345x519 | 07:1600x1066→688x459 | 08:1066x1600→345x519 | 09:1187x1600→386x520 | 10:1200x1600→389x519 | 11:1200x1600→388x517 | 12:1600x1066→686x457 | 13:1600x1066→689x460 | 14:1600x1200→612x459 | 15:1200x1600→389x519 | 16:1200x1600→389x519 | 17:1600x1200→609x457"
+    },
+    {
+      "name": "memories 05 and 06 are stored and rendered upright as portrait photos",
+      "pass": true,
+      "detail": "05:1066x1600 | 06:1066x1600"
     },
     {
       "name": "9:16 portrait photo fits the gallery frame without cropping",
       "pass": true,
-      "detail": "{\"orientation\":\"portrait\",\"ratio\":0.5630434782608695}"
+      "detail": "{\"orientation\":\"portrait\",\"ratio\":0.5634615384615385,\"height\":520}"
     },
     {
       "name": "16:9 landscape photo fits the gallery frame without cropping",
@@ -251,7 +296,7 @@
     {
       "name": "six draws form a shuffled deck without repeats",
       "pass": true,
-      "detail": "dessert,chores,hug,date,boss,favor"
+      "detail": "dessert,date,boss,hug,favor,chores"
     },
     {
       "name": "coupon count reaches six and persists",
@@ -346,10 +391,35 @@
     {
       "name": "mobile memory patch can continue immediately without viewing every photo",
       "pass": true,
-      "detail": "{\"footerVisible\":true,\"label\":\"进入下一个补丁\",\"counter\":\"01 / 04\",\"nextHeight\":48,\"progress\":\"40\"}"
+      "detail": "{\"footerVisible\":true,\"label\":\"进入下一个补丁\",\"counter\":\"01 / 17\",\"nextHeight\":48,\"progress\":\"50\"}"
     },
     {
       "name": "closing memory patch early still leaves the next patch available",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile tidy patch fits the viewport with 44px minimize controls",
+      "pass": true,
+      "detail": "{\"overflowX\":0,\"buttons\":[{\"width\":57.40907287597656,\"height\":45.17364501953125},{\"width\":57.33428955078125,\"height\":45.0765380859375},{\"width\":57.0333251953125,\"height\":44.68695068359375}]}"
+    },
+    {
+      "name": "mobile happy window maximizes cleanly over the mini desktop",
+      "pass": true,
+      "detail": "{\"happy\":{\"width\":322,\"height\":312,\"top\":599.921875,\"bottom\":911.921875},\"desk\":{\"width\":326,\"height\":356,\"top\":597.921875},\"taskbarTop\":911.921875,\"overflowX\":0}"
+    },
+    {
+      "name": "mobile wish launch starts by asking for a wish star",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile wish selection arms the launch button and wish payload",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile wish completion reveals a personalized receipt",
       "pass": true,
       "detail": ""
     },
@@ -361,7 +431,7 @@
     {
       "name": "mobile finale controls fit and meet 44px touch targets",
       "pass": true,
-      "detail": "#drawCoupon:294×54, #openLetter:294×54, #replayExperience:107×44, #soundToggle:44×44, .installed-chip:0:118×44, .installed-chip:1:141×44, .installed-chip:2:118×44, .installed-chip:3:125×44, .installed-chip:4:130×44"
+      "detail": "#drawCoupon:294×54, #openLetter:294×54, #replayExperience:107×44, #soundToggle:44×44, .installed-chip:0:118×44, .installed-chip:1:118×44, .installed-chip:2:147×44, .installed-chip:3:125×44, .installed-chip:4:130×44, .installed-chip:5:130×44"
     },
     {
       "name": "mobile letter dialog stays in viewport",
@@ -371,12 +441,17 @@
     {
       "name": "mobile memory gallery fits viewport with accessible controls",
       "pass": true,
-      "detail": "{\"dialog\":{\"left\":19,\"right\":371,\"top\":165.015625,\"bottom\":678.984375},\"navs\":[{\"width\":46,\"height\":46},{\"width\":46,\"height\":46}],\"thumbs\":4,\"loaded\":true,\"counter\":\"01 / 04\"}"
+      "detail": "{\"dialog\":{\"left\":19,\"right\":371,\"top\":165.015625,\"bottom\":678.984375},\"navs\":[{\"width\":46,\"height\":46},{\"width\":46,\"height\":46}],\"thumbs\":17,\"filmstripScrolls\":true,\"loaded\":true,\"counter\":\"01 / 17\"}"
+    },
+    {
+      "name": "320px wish launch layout has no overflow and keeps touch targets usable",
+      "pass": true,
+      "detail": "{\"viewport\":320,\"overflowX\":0,\"scene\":{\"left\":32,\"right\":288,\"width\":256},\"options\":[{\"left\":42.5,\"right\":117.5,\"height\":44},{\"left\":122.5,\"right\":197.5,\"height\":44},{\"left\":202.5,\"right\":277.5,\"height\":44}],\"button\":{\"left\":32,\"right\":288,\"height\":56}}"
     },
     {
       "name": "compact 1440×900 birthday desktop fits the viewport",
       "pass": true,
-      "detail": "top=94.7, bottom=845.3"
+      "detail": "top=81.4, bottom=858.6"
     },
     {
       "name": "saved coupon collection is restored from structured progress",

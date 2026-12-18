@@ -5,15 +5,16 @@
     herName: "小鱼🐟",
     fromName: "LH",
     systemName: "小鱼 OS",
-    assistantName: "泡泡",
+    assistantName: "小鱼",
     version: "27.0",
     storageKey: "xiaoyu-os-birthday-update-v1",
   });
 
-  const STORAGE_VERSION = 2;
+  const STORAGE_VERSION = 4;
 
   const patches = [
     {
+      kind: "hug",
       short: "抱抱修复",
       badge: "抱抱模块 在线",
       kicker: "补丁 01 · 正在修复",
@@ -21,36 +22,38 @@
       lead: "有些小情绪不用讲道理，也不用立刻变好。系统给出的修复方案很简单：一个够紧、够久的抱抱。",
       speech: "这个漏洞，抱一下就好。",
       successSpeech: "抱到了！漏洞已修复。",
-      status: "正在安装补丁 1 / 5 · 抱抱模块",
+      status: "正在安装补丁 1 / 6 · 抱抱模块",
       successStatus: "补丁 1 已安装 · 抱抱永久在线",
       successMood: "hug",
+    },
+    {
+      kind: "like",
+      short: "喜欢值扩容",
+      badge: "喜欢值 已溢出",
+      kicker: "补丁 02 · 正在修复",
+      title: "再把喜欢值，<br>装到溢出来。",
+      lead: "这个功能没有上限，也不会占内存。每点一下，系统就多存一点喜欢；存满三格，今天份的偏爱正式上线。",
+      speech: "进度条不会骗人，喜欢你会。",
+      successSpeech: "满了满了，喜欢溢出来了！",
+      status: "正在安装补丁 2 / 6 · 喜欢值扩容",
+      successStatus: "补丁 2 已安装 · 喜欢值没有上限",
+      successMood: "happy",
     },
     {
       kind: "memory",
       short: "照片回忆",
       badge: "照片回忆",
-      kicker: "补丁 02 · 正在新增",
+      kicker: "补丁 03 · 正在修复",
       title: "把我们的照片，<br>装进系统里。",
-      lead: "新版本新增了「照片回忆放映机」。打开放映机翻翻照片，准备好后随时进入下一个补丁，不用把每一张都看完。",
+      lead: "新版本新增了「照片回忆放映机」。打开放映机翻翻照片，记录这和小鱼的难忘时光，准备好后随时进入下一个补丁。",
       speech: "内存已经腾好了，专放我们的回忆。",
       successSpeech: "照片回忆已经装好啦！",
-      status: "正在安装补丁 2 / 5 · 照片回忆",
-      successStatus: "补丁 2 已安装 · 照片回忆已归档",
+      status: "正在安装补丁 3 / 6 · 照片回忆",
+      successStatus: "补丁 3 已安装 · 照片回忆已归档",
       successMood: "happy",
     },
     {
-      short: "喜欢值扩容",
-      badge: "喜欢值 已溢出",
-      kicker: "补丁 03 · 正在新增",
-      title: "再把喜欢值，<br>装到溢出来。",
-      lead: "这个功能没有上限，也不会占内存。每点一下，系统就多存一点喜欢；存满三格，今天份的偏爱正式上线。",
-      speech: "进度条不会骗人，喜欢你会。",
-      successSpeech: "满了满了，喜欢溢出来了！",
-      status: "正在安装补丁 3 / 5 · 喜欢值扩容",
-      successStatus: "补丁 3 已安装 · 喜欢值没有上限",
-      successMood: "happy",
-    },
-    {
+      kind: "shine",
       short: "笑容亮度优化",
       badge: "笑容亮度 100%",
       kicker: "补丁 04 · 正在优化",
@@ -58,23 +61,39 @@
       lead: "已检测到：你笑起来的时候，整个桌面都会变亮。请拖动滑杆，把今日快乐指数调到 100%。",
       speech: "调到最亮，也比不上你笑起来。",
       successSpeech: "叮，亮度刚刚好！",
-      status: "正在安装补丁 4 / 5 · 笑容亮度优化",
+      status: "正在安装补丁 4 / 6 · 笑容亮度优化",
       successStatus: "补丁 4 已安装 · 今天特别好看",
       successMood: "happy",
     },
     {
-      short: "解除蛋糕封印",
-      badge: "蛋糕限制 已移除",
-      kicker: "补丁 05 · 最后一步",
-      title: "最后，解除<br>蛋糕的封印。",
-      lead: "经系统复核，这条限制从今天起正式作废。蛋糕可以吃，奶油可以沾到鼻尖，开心没有热量。",
-      speech: "蛋糕封印，解除！",
-      successSpeech: "蛋糕自由啦！",
-      status: "正在安装补丁 5 / 5 · 解除蛋糕封印",
-      successStatus: "补丁 5 已安装 · 蛋糕限制已移除",
+      kind: "windows",
+      short: "今日窗口整理",
+      badge: "快乐模式 已置顶",
+      kicker: "补丁 05 · 正在清理",
+      title: "把占内存的小事，<br>先最小化。",
+      lead: "桌面上有三个偷偷占用内存的窗口：必须完美、别人的目光、还没发生的事。把想放下的窗口最小化，留点空间给今天。",
+      speech: "今天的内存，只留给开心。",
+      successSpeech: "桌面清爽了！今天只负责开心。",
+      status: "正在安装补丁 5 / 6 · 今日窗口整理",
+      successStatus: "补丁 5 已安装 · 快乐模式已置顶",
+      successMood: "happy",
+    },
+    {
+      kind: "wish",
+      short: "许愿吹蜡烛",
+      badge: "生日愿望 已升空",
+      kicker: "补丁 06 · 最后一步",
+      title: "最后，把今天的愿望<br>发射到天上去。",
+      lead: "先挑一颗最想带走的愿望星，再划过三簇烛光。今晚不用把愿望说得太大声，系统会替它安排一条只通往好运的轨道。",
+      speech: "先选一颗愿望星，我替你把发射台点亮。",
+      successSpeech: "三簇烛光已签收，愿望正在升空！",
+      status: "正在安装补丁 6 / 6 · 许愿吹蜡烛",
+      successStatus: "补丁 6 已安装 · 愿望已安全升空",
       successMood: "happy",
     },
   ];
+
+  const patchByKind = (kind) => patches.find((patch) => patch.kind === kind);
 
   const coupons = [
     {
@@ -121,36 +140,37 @@
     },
   ];
 
-  const memories = [
-    {
-      src: "./assets/memories/01-sunset.svg",
-      alt: "橘色落日下的海面插画，两只小鱼在浪花边看夕阳",
-      date: "一起看过的傍晚",
-      title: "落日把海面染成橘色",
-      text: "风有一点大，你站的那一边，刚好挡住了所有降温。",
-    },
-    {
-      src: "./assets/memories/02-dessert.svg",
-      alt: "粉色桌面上的奶油杯甜品插画，周围摆着草莓与薄荷叶",
-      date: "一起吃过的甜品",
-      title: "把今天过成甜甜的",
-      text: "明明说只尝一口，最后连奶油都认真吃完了。",
-    },
-    {
-      src: "./assets/memories/03-night.svg",
-      alt: "深蓝夜空和路灯下的散步插画，两个小人牵着手",
-      date: "一起走过的夜路",
-      title: "路灯把影子拉得很长",
-      text: "路很普通，但因为旁边是你，我开始希望它再长一点。",
-    },
-    {
-      src: "./assets/memories/04-next-trip.svg",
-      alt: "薄荷绿山丘和弯曲公路插画，一辆珊瑚色小车正驶向远方",
-      date: "下一次出发",
-      title: "先把未来的照片留个位置",
-      text: "等下一个值得记住的瞬间，再把它放进这里。",
-    },
+  const memoryCopy = [
+    ["把这一刻收好", "有些瞬间不需要特别安排，只要你在旁边，就值得被记住。"],
+    ["镜头里的日常", "后来最喜欢翻看的，往往就是这些没有被提前计划的画面。"],
+    ["认真记下的你", "我负责按下快门，你负责在画面里发光。"],
+    ["和你一起的时间", "时间没有慢下来，只是和你在一起的时候，我舍不得快进。"],
+    ["普通的一天", "因为身边是你，普通的一天也有了被收藏的理由。"],
+    ["轻松出镜", "不用刻意营业，随便一站，赢过所有风景"],
+    ["雪山认证", "背景固然好看，比耶的你才是照片c位"],
+    ["同框的瞬间", "雪山和阳光都很好，但我偏爱镜头里，我们挨在一起的样子。"],
+    ["小时候的你", "考古成功，原来小时候就把你紧紧抱在怀里"],
+    ["双向存档", "普通的数字，因为我们，变得格外有意义。"],
+    ["峨眉暮色同行", "山里夜色安静，有你同行就很安心"],
+    ["限定笑容", "肆无忌惮的笑容，湖边风景都成了配角。"],
+    ["赴一场海风", "风掠过水面，我在身后，收藏这一刻温柔的你。"],
+    ["想再看一次", "有些画面看一眼就会笑，这张大概就是。"],
+    ["树影栖光", "树枝滤下温柔阳光，恰好落在你的眉眼。"],
+    ["夜光摇曳", "霓虹揉碎夜色，留住这帧灵动的身影。"],
+    ["来日可期", "故事还会继续，照片也会，我们慢慢把后面的空白填满。"],
   ];
+
+  const memories = memoryCopy.map(([title, text], index) => {
+    const sequence = String(index + 1).padStart(2, "0");
+    return {
+      src: `./assets/memories/${sequence}.jpg`,
+      thumb: `./assets/memories/thumbs/${sequence}.jpg`,
+      alt: `被珍藏的照片回忆 ${sequence}`,
+      date: `回忆 ${sequence}`,
+      title,
+      text,
+    };
+  });
 
   const state = {
     phase: "loading",
@@ -164,6 +184,7 @@
     resumeProgress: null,
     memoryIndex: 0,
     memoryMode: "finale",
+    wishChoice: "",
     soundEnabled: false,
   };
 
@@ -290,9 +311,9 @@
     scheduleMusicNote(frequency, start, beatLength) {
       if (!this.musicGain) return;
       const ring = Math.min(1.05, Math.max(0.38, beatLength * 0.92));
-      this.scheduleMusicVoice(frequency, start, ring, "sine", 0.052);
-      this.scheduleMusicVoice(frequency * 2, start, ring * 0.62, "sine", 0.014);
-      this.scheduleMusicVoice(frequency / 2, start, ring * 0.8, "triangle", 0.014);
+      this.scheduleMusicVoice(frequency, start, ring, "sine", 0.072);
+      this.scheduleMusicVoice(frequency * 2, start, ring * 0.62, "sine", 0.019);
+      this.scheduleMusicVoice(frequency / 2, start, ring * 0.8, "triangle", 0.02);
     },
 
     scheduleMusic() {
@@ -320,7 +341,7 @@
       this.musicNextTime = context.currentTime + 0.1;
       this.musicGain = context.createGain();
       this.musicGain.gain.setValueAtTime(0.0001, context.currentTime);
-      this.musicGain.gain.exponentialRampToValueAtTime(0.78, context.currentTime + 0.7);
+      this.musicGain.gain.exponentialRampToValueAtTime(0.96, context.currentTime + 0.7);
       this.musicGain.connect(context.destination);
       this.scheduleMusic();
       this.musicTimer = window.setInterval(() => this.scheduleMusic(), 100);
@@ -358,10 +379,8 @@
       });
     },
 
-    unlock() {
-      [392, 523.25, 659.25, 783.99].forEach((frequency, index) => {
-        this.tone(frequency, 0.18, "triangle", index * 0.055, 0.024);
-      });
+    wishPuff(index = 0) {
+      this.tone(349.23 + index * 71.8, 0.12, "sine", 0, 0.022);
     },
 
     finale() {
@@ -398,6 +417,11 @@
           <circle cx="12" cy="14.5" r="1.3" fill="var(--color-paper)"/>
           <path d="M12 15.2 V17.4" stroke="var(--color-paper)" stroke-width="1.8" stroke-linecap="round"/>
         </g>
+      </svg>`,
+    wish: `
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M12 21 C7.3 17.6 5 14.6 5 11.4 A7 7 0 0 1 12 6.8 A7 7 0 0 1 19 11.4 C19 14.6 16.7 17.6 12 21Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M12 2.8 C14.5 5.8 14.5 7.9 12 9.6 C9.5 7.9 9.5 5.8 12 2.8Z" fill="currentColor"/>
       </svg>`,
     ticket: `
       <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">
@@ -464,28 +488,73 @@
       </svg>`;
   }
 
-  function cakeSvg() {
+  function wishSvg() {
     return `
-      <svg class="cake-illustration" viewBox="0 0 280 170" aria-hidden="true" focusable="false">
-        <g class="cake-sparkles" fill="none" stroke="#282342" stroke-width="4" stroke-linecap="round">
-          <path d="M46 47 V61 M39 54 H53"/>
-          <path d="M231 39 V53 M224 46 H238"/>
-          <path d="M236 95 L245 86 M226 86 L235 95"/>
-          <path d="M43 91 L52 100 M52 91 L43 100"/>
+      <svg class="wish-illustration" viewBox="0 0 280 184" aria-hidden="true" focusable="false">
+        <g class="wish-sparkles" fill="none" stroke="#fffdf7" stroke-width="4" stroke-linecap="round">
+          <path d="M43 63 V78 M35.5 70.5 H50.5"/>
+          <path d="M235 54 V69 M227.5 61.5 H242.5"/>
+          <path d="M238 115 L247 106 M227 106 L236 115"/>
+          <path d="M42 111 L51 120 M51 111 L42 120"/>
         </g>
-        <ellipse cx="140" cy="148" rx="105" ry="11" fill="#282342" opacity="0.12"/>
-        <rect x="35" y="126" width="210" height="21" rx="10.5" fill="#fffdf7" stroke="#282342" stroke-width="6"/>
-        <rect x="58" y="91" width="164" height="44" rx="13" fill="#f6bfd0" stroke="#282342" stroke-width="6"/>
-        <circle cx="82" cy="114" r="5" fill="#fffdf7"/>
-        <circle cx="110" cy="114" r="5" fill="#fffdf7"/>
-        <circle cx="138" cy="114" r="5" fill="#fffdf7"/>
-        <circle cx="166" cy="114" r="5" fill="#fffdf7"/>
-        <circle cx="194" cy="114" r="5" fill="#fffdf7"/>
-        <rect x="75" y="60" width="130" height="38" rx="13" fill="#fff8e9" stroke="#282342" stroke-width="6"/>
-        <path d="M78 76 Q88 89 98 76 T118 76 T138 76 T158 76 T178 76 T198 76 T204 76" fill="none" stroke="#f06955" stroke-width="7" stroke-linecap="round"/>
-        <rect x="135" y="32" width="10" height="30" rx="5" fill="#ffd45a" stroke="#282342" stroke-width="4"/>
-        <path d="M140 8 C151 19 149 29 140 31 C131 29 129 19 140 8Z" fill="#f06955" stroke="#282342" stroke-width="4" stroke-linejoin="round"/>
-        <path d="M140 17 C144 22 144 26 140 27 C136 26 136 22 140 17Z" fill="#ffd45a"/>
+
+        <g class="wish-flight" fill="#ffd45a" stroke="#fffdf7" stroke-width="3" stroke-linejoin="round">
+          <path class="wish-star wish-star--one" d="M120 48 L123 54 L129.5 54.8 L124.8 59.4 L126 66 L120 62.7 L114 66 L115.2 59.4 L110.5 54.8 L117 54Z"/>
+          <path class="wish-star wish-star--two" d="M140 29 L143.4 36 L151 37 L145.4 42.4 L146.8 50 L140 46.2 L133.2 50 L134.6 42.4 L129 37 L136.6 36Z"/>
+          <path class="wish-star wish-star--three" d="M160 48 L163 54 L169.5 54.8 L164.8 59.4 L166 66 L160 62.7 L154 66 L155.2 59.4 L150.5 54.8 L157 54Z"/>
+        </g>
+
+        <ellipse cx="140" cy="166" rx="104" ry="10" fill="#282342" opacity="0.12"/>
+        <rect x="34" y="144" width="212" height="20" rx="10" fill="#fffdf7" stroke="#282342" stroke-width="6"/>
+        <rect x="56" y="113" width="168" height="35" rx="12" fill="#f6bfd0" stroke="#282342" stroke-width="6"/>
+        <circle cx="80" cy="131" r="4.5" fill="#fffdf7"/>
+        <circle cx="108" cy="131" r="4.5" fill="#fffdf7"/>
+        <circle cx="136" cy="131" r="4.5" fill="#fffdf7"/>
+        <circle cx="164" cy="131" r="4.5" fill="#fffdf7"/>
+        <circle cx="192" cy="131" r="4.5" fill="#fffdf7"/>
+        <rect x="73" y="86" width="134" height="32" rx="12" fill="#fff8e9" stroke="#282342" stroke-width="6"/>
+        <path d="M77 99 Q88 112 99 99 T121 99 T143 99 T165 99 T187 99 T203 99" fill="none" stroke="#f06955" stroke-width="7" stroke-linecap="round"/>
+
+        <g class="wish-candles">
+          <g class="wish-candle" data-candle="0">
+            <rect x="81" y="54" width="10" height="34" rx="5" fill="#ffd45a" stroke="#282342" stroke-width="4"/>
+            <path d="M86 59 V83" fill="none" stroke="#f06955" stroke-width="3.2" stroke-linecap="round"/>
+            <path d="M86 54 V47" fill="none" stroke="#282342" stroke-width="3.5" stroke-linecap="round"/>
+            <g class="wish-flame">
+              <path d="M86 47 C98 37 95 28 86 17 C77 27 74 37 86 47Z" fill="#f06955" stroke="#fffdf7" stroke-width="4" stroke-linejoin="round"/>
+              <path d="M86 41 C91 36 90 31 86 25 C82 31 81 36 86 41Z" fill="#ffd45a"/>
+            </g>
+            <g class="wish-smoke" fill="none" stroke="#fffdf7" stroke-width="3.5" stroke-linecap="round">
+              <path d="M86 43 C78 36 94 31 86 23 C81 18 89 14 85 9"/>
+            </g>
+          </g>
+
+          <g class="wish-candle" data-candle="1">
+            <rect x="135" y="54" width="10" height="34" rx="5" fill="#f6bfd0" stroke="#282342" stroke-width="4"/>
+            <path d="M140 59 V83" fill="none" stroke="#fffdf7" stroke-width="3.2" stroke-linecap="round"/>
+            <path d="M140 54 V47" fill="none" stroke="#282342" stroke-width="3.5" stroke-linecap="round"/>
+            <g class="wish-flame">
+              <path d="M140 47 C152 37 149 28 140 17 C131 27 128 37 140 47Z" fill="#ffd45a" stroke="#fffdf7" stroke-width="4" stroke-linejoin="round"/>
+              <path d="M140 41 C145 36 144 31 140 25 C136 31 135 36 140 41Z" fill="#f06955"/>
+            </g>
+            <g class="wish-smoke" fill="none" stroke="#fffdf7" stroke-width="3.5" stroke-linecap="round">
+              <path d="M140 43 C132 36 148 31 140 23 C135 18 143 14 139 9"/>
+            </g>
+          </g>
+
+          <g class="wish-candle" data-candle="2">
+            <rect x="189" y="54" width="10" height="34" rx="5" fill="#96d9c2" stroke="#282342" stroke-width="4"/>
+            <path d="M194 59 V83" fill="none" stroke="#214fc6" stroke-width="3.2" stroke-linecap="round"/>
+            <path d="M194 54 V47" fill="none" stroke="#282342" stroke-width="3.5" stroke-linecap="round"/>
+            <g class="wish-flame">
+              <path d="M194 47 C206 37 203 28 194 17 C185 27 182 37 194 47Z" fill="#f06955" stroke="#fffdf7" stroke-width="4" stroke-linejoin="round"/>
+              <path d="M194 41 C199 36 198 31 194 25 C190 31 189 36 194 41Z" fill="#fffdf7"/>
+            </g>
+            <g class="wish-smoke" fill="none" stroke="#fffdf7" stroke-width="3.5" stroke-linecap="round">
+              <path d="M194 43 C186 36 202 31 194 23 C189 18 197 14 193 9"/>
+            </g>
+          </g>
+        </g>
       </svg>`;
   }
 
@@ -558,16 +627,22 @@
   function introMarkup(resume = null) {
     if (resume) {
       const completedCount = Number(resume.completedCount) || 0;
+      const allComplete =
+        resume.phase === "patchComplete" &&
+        (Number(resume.currentPatch) >= patches.length - 1 || completedCount >= patches.length);
       const nextIndex =
         resume.phase === "patchComplete"
           ? Math.min(patches.length - 1, Number(resume.currentPatch) + 1)
           : Math.max(0, Number(resume.currentPatch) || 0);
       const nextPatch = patches[nextIndex];
+      const resumeLead = allComplete
+        ? `上次已经装好 ${patches.length} / ${patches.length} 个补丁，现在只差重启。进度还好好保存在这台设备上，不用重新开始。`
+        : `上次已经装好 ${completedCount} / ${patches.length} 个补丁，接下来是「${nextPatch.short}」。进度还好好保存在这台设备上，不用重新开始。`;
       return `
         <p class="stage-kicker">发现上次的更新进度</p>
         <h1 class="stage-title" id="stageHeading">${CONFIG.herName}，<br>接着上次继续？</h1>
         <p class="stage-lead">
-          上次已经装好 ${completedCount} / ${patches.length} 个补丁，接下来是「${nextPatch.short}」。进度还好好保存在这台设备上，不用重新开始。
+          ${resumeLead}
         </p>
         <div class="stage-action">
           <button id="resumeUpdate" class="btn btn--primary btn--large" type="button">
@@ -595,7 +670,7 @@
   }
 
   function hugMarkup() {
-    const patch = patches[0];
+    const patch = patchByKind("hug");
     return `
       <p class="stage-kicker">${patch.kicker}</p>
       <h1 class="stage-title" id="stageHeading">${patch.title}</h1>
@@ -612,7 +687,7 @@
   }
 
   function memoryMarkup() {
-    const patch = patches[1];
+    const patch = patchByKind("memory");
     return `
       <p class="stage-kicker">${patch.kicker}</p>
       <h1 class="stage-title" id="stageHeading">${patch.title}</h1>
@@ -636,7 +711,7 @@
   }
 
   function likeMarkup() {
-    const patch = patches[2];
+    const patch = patchByKind("like");
     const hearts = [0, 1, 2]
       .map(() => `<span class="heart-token">${icons.heartSmall}</span>`)
       .join("");
@@ -663,7 +738,7 @@
   }
 
   function shineMarkup() {
-    const patch = patches[3];
+    const patch = patchByKind("shine");
     return `
       <p class="stage-kicker">${patch.kicker}</p>
       <h1 class="stage-title" id="stageHeading">${patch.title}</h1>
@@ -694,29 +769,124 @@
       </div>`;
   }
 
-  function cakeMarkup() {
-    const patch = patches[4];
+  function tidyMarkup() {
+    const patch = patchByKind("windows");
     return `
       <p class="stage-kicker">${patch.kicker}</p>
       <h1 class="stage-title" id="stageHeading">${patch.title}</h1>
       <p class="stage-lead">${patch.lead}</p>
       <div class="stage-action">
-        <div class="cake-control">
-          <div class="cake-scene" id="cakeScene">
-            ${cakeSvg()}
-            <span class="cake-ribbon" aria-hidden="true">封印中</span>
+        <div class="tidy-control" id="tidyControl">
+          <div class="tidy-desk" id="tidyDesk">
+            <article class="tidy-window tidy-window--happy" id="tidyHappyWindow" aria-label="今天只负责开心">
+              <header class="tidy-window-head">
+                <span class="tidy-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="tidy-window-name">今天只负责开心.os</span>
+              </header>
+              <div class="tidy-window-body">
+                <strong>快乐模式，正在置顶。</strong>
+                <p>快乐的小鱼已经加载完成</p>
+              </div>
+            </article>
+
+            <article class="tidy-window tidy-window--perfection" data-tidy-window="0">
+              <header class="tidy-window-head">
+                <span class="tidy-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="tidy-window-name">必须完美.exe</span>
+                <button class="tidy-close" type="button" data-tidy-close="0" aria-label="最小化「必须完美」窗口">最小化</button>
+              </header>
+              <div class="tidy-window-body">
+                <strong>一点小瑕疵，就会被看见吗？</strong>
+                <p>今天允许刚刚好。</p>
+              </div>
+            </article>
+
+            <article class="tidy-window tidy-window--gaze" data-tidy-window="1">
+              <header class="tidy-window-head">
+                <span class="tidy-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="tidy-window-name">别人怎么看.txt</span>
+                <button class="tidy-close" type="button" data-tidy-close="1" aria-label="最小化「别人怎么看」窗口">最小化</button>
+              </header>
+              <div class="tidy-window-body">
+                <strong>他们其实没有你想的那么忙。</strong>
+                <p>今天只照顾自己的感受。</p>
+              </div>
+            </article>
+
+            <article class="tidy-window tidy-window--later" data-tidy-window="2">
+              <header class="tidy-window-head">
+                <span class="tidy-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="tidy-window-name">明天再说也行.app</span>
+                <button class="tidy-close" type="button" data-tidy-close="2" aria-label="最小化「明天再说也行」窗口">最小化</button>
+              </header>
+              <div class="tidy-window-body">
+                <strong>还没发生的事，不必提前缴费。</strong>
+                <p>明天的问题，明天再处理。</p>
+              </div>
+            </article>
+
+            <div class="tidy-taskbar" aria-hidden="true">
+              <span class="tidy-dock-item" data-dock="0"></span>
+              <span class="tidy-dock-item" data-dock="1"></span>
+              <span class="tidy-dock-item" data-dock="2"></span>
+              <span class="tidy-memory">
+                <span id="tidyMemoryLabel">内存被占了 72%</span>
+                <span class="tidy-memory-bar"><b id="tidyMemoryFill"></b></span>
+              </span>
+            </div>
           </div>
-          <button
-            id="unlockButton"
-            class="btn unlock-button"
-            type="button"
-            role="switch"
-            aria-checked="false"
-          >
-            ${icons.lock}
-            <span id="unlockLabel">解除蛋糕封印</span>
-          </button>
-          <p class="field-hint">点一下按钮，让今天的蛋糕重获自由。</p>
+          <p class="field-hint" id="tidyHint" aria-live="polite">把想放下的窗口最小化，留点空间给今天。</p>
+        </div>
+      </div>`;
+  }
+
+  function wishMarkup() {
+    const patch = patchByKind("wish");
+    return `
+      <p class="stage-kicker">${patch.kicker}</p>
+      <h1 class="stage-title" id="stageHeading">${patch.title}</h1>
+      <p class="stage-lead">${patch.lead}</p>
+      <div class="stage-action">
+        <div class="wish-control" id="wishControl">
+          <div class="wish-scene" id="wishScene" data-step="pick">
+            <span class="wish-orbit wish-orbit--one" aria-hidden="true"></span>
+            <span class="wish-orbit wish-orbit--two" aria-hidden="true"></span>
+            <div class="wish-topbar">
+              <span class="wish-console-label">愿望发射台</span>
+              <span class="wish-ribbon" id="wishRibbon" aria-hidden="true">等待愿望星</span>
+            </div>
+            <fieldset class="wish-options" id="wishOptions">
+              <legend class="sr-only">选择今天的愿望星</legend>
+              <label class="wish-option">
+                <input type="radio" name="wishChoice" value="好运常伴" />
+                <span class="wish-option-face wish-option-face--coral">好运常伴</span>
+              </label>
+              <label class="wish-option">
+                <input type="radio" name="wishChoice" value="万事顺遂" />
+                <span class="wish-option-face wish-option-face--sun">万事顺遂</span>
+              </label>
+              <label class="wish-option">
+                <input type="radio" name="wishChoice" value="天天开心" />
+                <span class="wish-option-face wish-option-face--mint">天天开心</span>
+              </label>
+            </fieldset>
+            <span class="wish-glow" aria-hidden="true"></span>
+            ${wishSvg()}
+            <span class="wish-payload" id="wishPayload" aria-hidden="true"><span></span></span>
+            <div class="wish-receipt" id="wishReceipt" aria-live="polite" hidden>
+              <span class="wish-receipt-label">愿望回执 · 已寄往新一岁</span>
+              <strong id="wishReceiptTitle"></strong>
+              <p>三簇烛光已替你签收</p>
+            </div>
+            <span class="wish-wind" id="wishWind" aria-hidden="true"><i></i><i></i><i></i></span>
+          </div>
+          <div class="wish-actions">
+            <button id="wishButton" class="btn wish-button" type="button" disabled>
+              ${icons.wish}
+              <span id="wishButtonLabel">先选一颗愿望星</span>
+            </button>
+            <p class="field-hint" id="wishHint" aria-live="polite">第一步：选一颗今天的愿望星。</p>
+          </div>
         </div>
       </div>`;
   }
@@ -814,7 +984,7 @@
 
             <section class="finale-panel letter-panel" aria-labelledby="letterPanelTitle">
               <h2 class="panel-heading" id="letterPanelTitle">一封没写进日志的信</h2>
-              <p class="panel-copy">系统更新负责把今天变得好玩，这封信负责把真心话交给你。</p>
+              <p class="panel-copy">系统更新负责把今天变得开心，这封信负责把真心话交给你。</p>
               <div class="letter-preview">
                 <p class="letter-preview-text">“喜欢你，是我所有版本里最确定的一段代码。”</p>
                 <span class="envelope-seal" aria-hidden="true">${icons.lockLetter}</span>
@@ -1115,7 +1285,12 @@
   function bindMemoryPatch() {
     const button = document.getElementById("openPatchMemories");
     button?.addEventListener("click", () => {
-      if (state.phase !== "updating" || state.currentPatch !== 1) return;
+      if (
+        state.phase !== "updating" ||
+        patches[state.currentPatch]?.kind !== "memory"
+      ) {
+        return;
+      }
       if (state.patchProgress < 1) completeCurrentPatch();
       openMemoryDialog("patch");
     });
@@ -1189,19 +1364,274 @@
     range.addEventListener("input", update);
   }
 
-  function bindCake() {
-    const button = document.getElementById("unlockButton");
-    const label = document.getElementById("unlockLabel");
-    const scene = document.getElementById("cakeScene");
-    if (!button || !label || !scene) return;
+  function bindTidy() {
+    const desk = document.getElementById("tidyDesk");
+    const hint = document.getElementById("tidyHint");
+    const memoryLabel = document.getElementById("tidyMemoryLabel");
+    const memoryFill = document.getElementById("tidyMemoryFill");
+    const windows = [...document.querySelectorAll("[data-tidy-window]")];
+    const buttons = [...document.querySelectorAll("[data-tidy-close]")];
+    const dockItems = [...document.querySelectorAll(".tidy-dock-item")];
+    const happyWindow = document.getElementById("tidyHappyWindow");
+    if (
+      !desk ||
+      !hint ||
+      !memoryLabel ||
+      !memoryFill ||
+      !windows.length ||
+      !buttons.length ||
+      !dockItems.length ||
+      !happyWindow
+    ) {
+      return;
+    }
+
+    let minimized = 0;
+    const memoryCopy = [
+      "内存被占了 72%",
+      "内存被占了 48%",
+      "内存被占了 24%",
+      "留给快乐 100%",
+    ];
+    const memoryScale = [0.72, 0.48, 0.24, 1];
+    const finishDelay = prefersReduced() ? 50 : 280;
+
+    const finishTidy = () => {
+      if (desk.classList.contains("is-clear")) return;
+      desk.classList.add("is-clear");
+      happyWindow.classList.add("is-revealed");
+      hint.textContent = "桌面整理完成：今天只负责开心。";
+      completeCurrentPatch();
+    };
+
+    buttons.forEach((button) => {
+      button.addEventListener("click", () => {
+        if (desk.classList.contains("is-clear") || button.disabled) return;
+        const index = Number(button.dataset.tidyClose);
+        const windowEl = windows[index];
+        const dockItem = dockItems[index];
+        if (!windowEl) return;
+
+        button.disabled = true;
+        windowEl.classList.add("is-minimized");
+        windowEl.setAttribute("aria-hidden", "true");
+        dockItem?.classList.add("is-docked");
+        minimized += 1;
+        memoryLabel.textContent = memoryCopy[minimized];
+        memoryFill.style.transform = `scaleX(${memoryScale[minimized]})`;
+        Sound.pop();
+
+        window.setTimeout(() => {
+          windowEl.hidden = true;
+        }, finishDelay);
+
+        if (minimized === windows.length) {
+          window.setTimeout(finishTidy, finishDelay);
+          return;
+        }
+
+        const nextButton = buttons.find((candidate) => !candidate.disabled);
+        window.requestAnimationFrame(() => {
+          nextButton?.focus({ preventScroll: true });
+        });
+      });
+    });
+  }
+
+  function bindWish() {
+    const control = document.getElementById("wishControl");
+    const button = document.getElementById("wishButton");
+    const label = document.getElementById("wishButtonLabel");
+    const hint = document.getElementById("wishHint");
+    const ribbon = document.getElementById("wishRibbon");
+    const scene = document.getElementById("wishScene");
+    const wind = document.getElementById("wishWind");
+    const options = document.getElementById("wishOptions");
+    const radios = [...document.querySelectorAll('input[name="wishChoice"]')];
+    const receipt = document.getElementById("wishReceipt");
+    const receiptTitle = document.getElementById("wishReceiptTitle");
+    const candles = [...document.querySelectorAll(".wish-candle")];
+    if (
+      !control ||
+      !button ||
+      !label ||
+      !hint ||
+      !ribbon ||
+      !scene ||
+      !wind ||
+      !options ||
+      !receipt ||
+      !receiptTitle ||
+      !candles.length
+    ) {
+      return;
+    }
+
+    let finishing = false;
+    let gustStarted = false;
+    let activePointer = null;
+    let hideWindTimer = 0;
+    let nudgeTimer = 0;
+
+    const remainingCount = () =>
+      candles.filter((candle) => !candle.classList.contains("is-out")).length;
+
+    const updateCharge = () => {
+      const extinguished = candles.length - remainingCount();
+      scene.style.setProperty("--charge", String(extinguished / candles.length));
+    };
+
+    const nudgeChoice = () => {
+      options.classList.remove("is-nudged");
+      window.clearTimeout(nudgeTimer);
+      window.requestAnimationFrame(() => {
+        if (options.isConnected) options.classList.add("is-nudged");
+      });
+      nudgeTimer = window.setTimeout(() => {
+        options.classList.remove("is-nudged");
+      }, 420);
+      hint.textContent = "先选一颗愿望星，再吹蜡烛。";
+    };
+
+    const selectWish = (value) => {
+      if (!value || finishing || state.patchProgress >= 1) return;
+      state.wishChoice = value;
+      control.dataset.choice = value;
+      scene.style.setProperty(
+        "--wish-color",
+        value === "好运常伴"
+          ? "var(--color-accent)"
+          : value === "万事顺遂"
+            ? "var(--color-sun)"
+            : "var(--color-mint)",
+      );
+      scene.classList.add("has-wish");
+      scene.dataset.step = "armed";
+      button.disabled = false;
+      label.textContent = "吹灭烛光，发射愿望";
+      ribbon.textContent = "愿望星已装填";
+      hint.textContent = "愿望星已装填。划过烛光，或者点下面的按钮。";
+      Sound.pop();
+    };
+
+    radios.forEach((radio) => {
+      radio.addEventListener("change", () => {
+        if (radio.checked) selectWish(radio.value);
+      });
+    });
+
+    const updateCopy = () => {
+      const remaining = remainingCount();
+      if (remaining <= 0) return;
+      ribbon.textContent = remaining === candles.length ? "愿望星已装填" : `还剩 ${remaining} 簇烛光`;
+      hint.textContent =
+        remaining === candles.length
+          ? "愿望星已装填。划过烛光，或者点下面的按钮。"
+          : `还剩 ${remaining} 簇烛光，继续划过烛光，或者点下面的按钮。`;
+    };
+
+    const finishWish = () => {
+      if (finishing || state.patchProgress >= 1) return;
+      finishing = true;
+      scene.classList.remove("is-gusting");
+      scene.classList.add("is-wished");
+      scene.dataset.step = "wished";
+      scene.style.setProperty("--charge", "1");
+      ribbon.textContent = "已安全升空";
+      label.textContent = "愿望已升空";
+      hint.textContent = `「${state.wishChoice}」已经发往你的新一岁。`;
+      receiptTitle.textContent = state.wishChoice;
+      receipt.hidden = false;
+      button.classList.add("is-complete");
+      completeCurrentPatch();
+    };
+
+    const extinguish = (index) => {
+      const candle = candles[index];
+      if (!candle || candle.classList.contains("is-out") || finishing) return;
+      candle.classList.add("is-out");
+      updateCharge();
+      Sound.wishPuff(index);
+      updateCopy();
+      if (remainingCount() === 0) finishWish();
+    };
+
+    const extinguishAtPoint = (clientX, clientY) => {
+      candles.forEach((candle, index) => {
+        if (candle.classList.contains("is-out")) return;
+        const flame = candle.querySelector(".wish-flame");
+        if (!flame) return;
+        const rect = flame.getBoundingClientRect();
+        if (
+          clientX >= rect.left - 24 &&
+          clientX <= rect.right + 24 &&
+          clientY >= rect.top - 20 &&
+          clientY <= rect.bottom + 20
+        ) {
+          extinguish(index);
+        }
+      });
+    };
+
+    const moveWind = (event) => {
+      const rect = scene.getBoundingClientRect();
+      wind.style.left = `${event.clientX - rect.left}px`;
+      wind.style.top = `${event.clientY - rect.top}px`;
+      wind.classList.add("is-visible");
+      window.clearTimeout(hideWindTimer);
+      hideWindTimer = window.setTimeout(() => {
+        wind.classList.remove("is-visible");
+      }, 180);
+    };
+
+    scene.addEventListener("pointerdown", (event) => {
+      if (event.pointerType === "mouse" && event.button !== 0) return;
+      if (finishing || state.patchProgress >= 1) return;
+      if (event.target.closest("label, input, button")) return;
+      if (!state.wishChoice) {
+        nudgeChoice();
+        return;
+      }
+      activePointer = event.pointerId;
+      try {
+        scene.setPointerCapture(event.pointerId);
+      } catch {
+        // Pointer capture is not available in synthetic or older environments.
+      }
+      moveWind(event);
+      extinguishAtPoint(event.clientX, event.clientY);
+    });
+
+    scene.addEventListener("pointermove", (event) => {
+      if (event.pointerId !== activePointer || finishing || state.patchProgress >= 1) return;
+      moveWind(event);
+      extinguishAtPoint(event.clientX, event.clientY);
+    });
+
+    const endPointer = (event) => {
+      if (event.pointerId !== activePointer) return;
+      activePointer = null;
+      wind.classList.remove("is-visible");
+    };
+    scene.addEventListener("pointerup", endPointer);
+    scene.addEventListener("pointercancel", endPointer);
+    scene.addEventListener("lostpointercapture", endPointer);
 
     button.addEventListener("click", () => {
-      if (state.patchProgress >= 1 || button.getAttribute("aria-checked") === "true") return;
-      button.setAttribute("aria-checked", "true");
-      label.textContent = "蛋糕已自由";
-      scene.classList.add("is-free");
-      Sound.unlock();
-      completeCurrentPatch();
+      if (!state.wishChoice) {
+        nudgeChoice();
+        return;
+      }
+      if (gustStarted || finishing || state.patchProgress >= 1) return;
+      gustStarted = true;
+      scene.classList.add("is-gusting");
+      const pending = candles
+        .map((candle, index) => ({ candle, index }))
+        .filter(({ candle }) => !candle.classList.contains("is-out"))
+        .map(({ index }) => index);
+      pending.forEach((index, order) => {
+        window.setTimeout(() => extinguish(index), 90 + order * 190);
+      });
     });
   }
 
@@ -1223,9 +1653,11 @@
     state.patchProgress = 0;
     state.likeCount = 0;
     state.shineValue = 35;
+    state.wishChoice = typeof resume?.wishChoice === "string" ? resume.wishChoice : "";
     state.resumeProgress = resume;
     mountUpdateShell();
     els.app.dataset.phase = "intro";
+    delete els.app.dataset.patch;
     setMascotMood("idle");
     setSpeech(
       resume ? "上次的进度还在，准备好了我们就继续。" : "先检查一下，你的生日更新已经准备好了。",
@@ -1241,14 +1673,17 @@
   }
 
   function startPatch(index) {
+    const patch = patches[index];
     state.phase = "updating";
     state.currentPatch = index;
     state.patchProgress = 0;
     state.likeCount = 0;
     state.shineValue = 35;
-    if (index === 1) state.memoryIndex = 0;
     state.resumeProgress = null;
+    if (patch.kind === "memory") state.memoryIndex = 0;
+    if (patch.kind === "wish") state.wishChoice = "";
     els.app.dataset.phase = "updating";
+    els.app.dataset.patch = patch.kind;
     setAura(0);
     updateRail();
     saveProgress({
@@ -1257,7 +1692,6 @@
       completedCount: index,
     });
 
-    const patch = patches[index];
     setMascotMood("idle");
     setSpeech(patch.speech);
     setStatus(patch.status);
@@ -1265,26 +1699,30 @@
     let markup;
     let bind;
     let focusSelector;
-    if (index === 0) {
+    if (patch.kind === "hug") {
       markup = hugMarkup();
       bind = bindHug;
       focusSelector = "#hugButton";
-    } else if (index === 1) {
-      markup = memoryMarkup();
-      bind = bindMemoryPatch;
-      focusSelector = "#openPatchMemories";
-    } else if (index === 2) {
+    } else if (patch.kind === "like") {
       markup = likeMarkup();
       bind = bindLike;
       focusSelector = "#likeButton";
-    } else if (index === 3) {
+    } else if (patch.kind === "memory") {
+      markup = memoryMarkup();
+      bind = bindMemoryPatch;
+      focusSelector = "#openPatchMemories";
+    } else if (patch.kind === "shine") {
       markup = shineMarkup();
       bind = bindShine;
       focusSelector = "#shineRange";
+    } else if (patch.kind === "windows") {
+      markup = tidyMarkup();
+      bind = bindTidy;
+      focusSelector = '[data-tidy-close="0"]';
     } else {
-      markup = cakeMarkup();
-      bind = bindCake;
-      focusSelector = "#unlockButton";
+      markup = wishMarkup();
+      bind = bindWish;
+      focusSelector = 'input[name="wishChoice"]';
     }
 
     swapStage(markup, bind, { focusSelector });
@@ -1343,6 +1781,7 @@
       phase: "patchComplete",
       currentPatch: index,
       completedCount: index + 1,
+      ...(patch.kind === "wish" && state.wishChoice ? { wishChoice: state.wishChoice } : {}),
     });
 
     const copy = document.getElementById("stageCopy");
@@ -1357,6 +1796,7 @@
   function showRestartReady({ focus = true } = {}) {
     if (state.phase !== "updating" || state.currentPatch !== patches.length - 1) return;
     state.patchProgress = 1;
+    delete els.app.dataset.patch;
     updateRail();
     setAura(0);
     setMascotMood("happy");
@@ -1394,6 +1834,7 @@
     if (state.phase !== "updating") return;
     state.phase = "rebooting";
     els.app.dataset.phase = "rebooting";
+    delete els.app.dataset.patch;
     Sound.finale();
     els.curtainLabel.textContent = "正在重启，进入生日模式…";
     els.curtain.classList.add("is-visible");
@@ -1475,6 +1916,7 @@
       completedCount: patches.length,
       drawnCoupons: state.drawnCoupons,
       couponDeck: state.couponDeck,
+      ...(state.wishChoice ? { wishChoice: state.wishChoice } : {}),
     });
   }
 
@@ -1529,7 +1971,7 @@
   function renderFinale({ celebrate = false, savedProgress = null } = {}) {
     clearTimers();
     state.phase = "finale";
-    state.currentPatch = 4;
+    state.currentPatch = patches.length - 1;
     state.patchProgress = 1;
 
     if (savedProgress) {
@@ -1540,6 +1982,8 @@
         ? savedProgress.couponDeck.filter((id) => couponById(id))
         : [];
       state.couponCount = state.drawnCoupons.length;
+      state.wishChoice =
+        typeof savedProgress.wishChoice === "string" ? savedProgress.wishChoice : "";
     } else {
       state.drawnCoupons = [];
       state.couponDeck = [];
@@ -1548,6 +1992,7 @@
     saveFinaleProgress();
 
     els.app.dataset.phase = "finale";
+    delete els.app.dataset.patch;
     els.stageHost.innerHTML = finaleMarkup();
     bindFinale();
     syncCouponPanel();
@@ -1660,7 +2105,12 @@
     const result = document.getElementById("logDialogResult");
     if (kicker) kicker.textContent = `已安装 · 补丁 ${String(index + 1).padStart(2, "0")}`;
     if (title) title.textContent = patch.short;
-    if (lead) lead.textContent = patch.lead;
+    if (lead) {
+      lead.textContent =
+        patch.kind === "wish" && state.wishChoice
+          ? `${patch.lead} 当时装进系统里的愿望是「${state.wishChoice}」。`
+          : patch.lead;
+    }
     if (result) result.textContent = `${patch.successSpeech} ${patch.successStatus}`;
     Sound.pop();
     els.patchLogDialog.showModal();
@@ -1677,7 +2127,7 @@
       button.dataset.memoryIndex = String(index);
       button.setAttribute("aria-label", `第 ${index + 1} 张回忆：${memory.title}`);
       const image = document.createElement("img");
-      image.src = memory.src;
+      image.src = memory.thumb || memory.src;
       image.alt = "";
       image.width = 160;
       image.height = 106;
@@ -1712,10 +2162,19 @@
       const detected = image.naturalWidth && image.naturalHeight ? image.naturalWidth / image.naturalHeight : 1.5;
       const ratio = Math.max(0.45, Math.min(2.8, Number(memory.aspect) || detected));
       const isCompact = window.matchMedia("(max-width: 680px)").matches;
+      const portrait = ratio < 0.9;
+      const hasPatchFooter = state.memoryMode === "patch";
       const maxWidth = Math.max(140, photo.clientWidth - 4);
-      const maxHeight = isCompact
-        ? Math.min(300, window.innerHeight * 0.34)
-        : Math.min(500, window.innerHeight * 0.46);
+      let maxHeight;
+      if (isCompact) {
+        maxHeight = portrait
+          ? Math.min(hasPatchFooter ? 350 : 390, window.innerHeight * (hasPatchFooter ? 0.4 : 0.46))
+          : Math.min(300, window.innerHeight * 0.34);
+      } else {
+        maxHeight = portrait
+          ? Math.min(hasPatchFooter ? 430 : 520, window.innerHeight * (hasPatchFooter ? 0.43 : 0.52))
+          : Math.min(500, window.innerHeight * 0.46);
+      }
       let width = maxWidth;
       let height = width / ratio;
       if (height > maxHeight) {
@@ -1821,17 +2280,24 @@
   }
 
   function finishMemoryPatch() {
+    const currentIndex = state.currentPatch;
     if (
       state.memoryMode !== "patch" ||
       state.phase !== "updating" ||
-      state.currentPatch !== 1
+      patches[currentIndex]?.kind !== "memory"
     ) {
       return;
     }
     requestCloseMemories(() => {
-      if (state.phase !== "updating" || state.currentPatch !== 1) return;
+      if (
+        state.phase !== "updating" ||
+        state.currentPatch !== currentIndex ||
+        patches[currentIndex]?.kind !== "memory"
+      ) {
+        return;
+      }
       if (state.patchProgress < 1) completeCurrentPatch();
-      startPatch(2);
+      if (currentIndex < patches.length - 1) startPatch(currentIndex + 1);
     });
   }
 
@@ -1849,6 +2315,7 @@
     state.resumeProgress = null;
     state.memoryIndex = 0;
     state.memoryMode = "finale";
+    state.wishChoice = "";
     showIntro({ instant: false });
     window.requestAnimationFrame(() => {
       document.getElementById("startUpdate")?.focus({ preventScroll: true });

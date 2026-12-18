@@ -1038,7 +1038,8 @@ input {
 .hug-control,
 .like-control,
 .shine-control,
-.cake-control,
+.tidy-control,
+.wish-control,
 .ready-control,
 .intro-action {
   display: flex;
@@ -1380,95 +1381,1010 @@ input {
   cursor: default;
 }
 
-/* Patch 04: cake */
-.cake-control {
-  gap: 13px;
+/* Patch 05: tidy today's windows */
+.tidy-control {
+  width: 100%;
+  gap: 12px;
 }
 
-.cake-scene {
+.tidy-desk {
   position: relative;
-  display: grid;
   width: 100%;
-  height: 172px;
-  place-items: center;
+  height: 352px;
+  overflow: hidden;
+  border: 2px solid var(--color-ink);
+  border-radius: 22px;
+  background-color: var(--color-desk);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Ccircle cx='6' cy='6' r='2.2' fill='%23dc9587'/%3E%3Ccircle cx='22' cy='22' r='2.2' fill='%23dc9587'/%3E%3C/svg%3E");
+  background-size: 36px 36px;
+  box-shadow: 5px 5px 0 var(--color-ink);
+  isolation: isolate;
+}
+
+.tidy-window {
+  position: absolute;
+  margin: 0;
+  overflow: hidden;
+  border: 2px solid var(--color-ink);
+  border-radius: 12px;
+  background: var(--color-paper);
+  box-shadow: 3px 3px 0 var(--color-ink);
+  transition:
+    top 360ms var(--ease-out),
+    right 360ms var(--ease-out),
+    bottom 360ms var(--ease-out),
+    left 360ms var(--ease-out),
+    width 360ms var(--ease-out),
+    height 360ms var(--ease-out),
+    opacity 160ms ease,
+    transform 300ms var(--ease-out),
+    border-radius 260ms ease,
+    box-shadow 260ms ease;
+}
+
+.tidy-window[hidden] {
+  display: none;
+}
+
+.tidy-window--perfection {
+  --window-bar: var(--color-sun-soft);
+  top: 16px;
+  left: 18px;
+  z-index: 4;
+  width: 48%;
+  transform: rotate(-1.2deg);
+}
+
+.tidy-window--gaze {
+  --window-bar: var(--color-rose-soft);
+  top: 90px;
+  right: 18px;
+  z-index: 3;
+  width: 48%;
+  transform: rotate(1.1deg);
+}
+
+.tidy-window--later {
+  --window-bar: var(--color-mint-soft);
+  top: 186px;
+  left: 34px;
+  z-index: 2;
+  width: 50%;
+  transform: rotate(-0.7deg);
+}
+
+.tidy-window--happy {
+  --window-bar: var(--color-mint-soft);
+  top: calc(100% - 170px);
+  bottom: auto;
+  left: 50%;
+  z-index: 1;
+  display: flex;
+  width: 56%;
+  height: 128px;
+  flex-direction: column;
+  box-shadow: 4px 4px 0 var(--color-ink);
+  opacity: 0.88;
+  transform: translateX(-50%) rotate(0.8deg) scale(0.94);
+}
+
+.tidy-window--happy .tidy-window-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.tidy-window.is-minimized {
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-14px, 132px) scale(0.12) rotate(-10deg);
+}
+
+.tidy-desk.is-clear .tidy-window--happy {
+  top: 0;
+  right: 0;
+  bottom: 40px;
+  left: 0;
+  z-index: 5;
+  width: 100%;
+  height: auto;
+  border-width: 0;
+  border-radius: 0;
+  box-shadow: none;
+  opacity: 1;
+  transform: none;
+}
+
+.tidy-desk.is-clear .tidy-window--happy .tidy-window-head {
+  min-height: 38px;
+  padding: 4px 12px;
+  gap: 9px;
+}
+
+.tidy-desk.is-clear .tidy-window--happy .tidy-window-name {
+  font-size: 16px;
+}
+
+.tidy-desk.is-clear .tidy-window--happy .tidy-window-body {
+  padding: 24px;
+}
+
+.tidy-desk.is-clear .tidy-window--happy .tidy-window-body strong {
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 3vw, 2.55rem);
+  line-height: 1.2;
+}
+
+.tidy-desk.is-clear .tidy-window--happy .tidy-window-body p {
+  margin-top: 8px;
+  font-size: 15px;
+}
+
+.tidy-window-head {
+  display: flex;
+  min-height: 34px;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 7px 3px 10px;
+  border-bottom: 2px solid var(--color-ink);
+  background: var(--window-bar, var(--color-sun-soft));
+}
+
+.tidy-dots {
+  display: inline-flex;
+  flex: 0 0 auto;
+  gap: 4px;
+}
+
+.tidy-dots i {
+  display: block;
+  width: 9px;
+  height: 9px;
+  border: 1.5px solid var(--color-ink);
+  border-radius: 50%;
+  background: var(--color-accent);
+}
+
+.tidy-dots i:nth-child(2) {
+  background: var(--color-sun);
+}
+
+.tidy-dots i:nth-child(3) {
+  background: var(--color-mint);
+}
+
+.tidy-window-name {
+  min-width: 0;
+  overflow: hidden;
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tidy-close {
+  display: inline-flex;
+  min-height: 32px;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  margin-left: auto;
+  padding: 3px 11px;
+  border: 1.5px solid var(--color-ink);
+  border-radius: 999px;
+  background: var(--color-paper);
+  box-shadow: 1.5px 1.5px 0 var(--color-ink);
+  color: var(--color-ink);
+  cursor: pointer;
+  font-size: 11.5px;
+  font-weight: 800;
+  line-height: 1;
+  transition:
+    transform var(--dur-press) var(--ease-out),
+    box-shadow var(--dur-press) var(--ease-out),
+    background-color var(--dur-press) ease;
+}
+
+.tidy-close:active {
+  box-shadow: 0 0 0 var(--color-ink);
+  transform: translateY(1.5px);
+}
+
+.tidy-close:disabled {
+  cursor: default;
+}
+
+.tidy-window-body {
+  padding: 8px 12px 10px;
+}
+
+.tidy-window-body strong {
+  display: block;
+  font-size: 14.5px;
+  line-height: 1.35;
+  text-wrap: pretty;
+}
+
+.tidy-window-body p {
+  margin: 2px 0 0;
+  color: var(--color-ink-soft);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.tidy-taskbar {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 6;
+  display: flex;
+  height: 40px;
+  align-items: center;
+  gap: 6px;
+  padding: 0 10px;
+  border-top: 2px solid var(--color-ink);
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+
+.tidy-dock-item {
+  display: block;
+  width: 18px;
+  height: 18px;
+  border: 1.5px solid var(--color-paper);
+  border-radius: 5px;
+  background: #302a52;
+  opacity: 0.55;
+  transition:
+    opacity 180ms ease,
+    transform 220ms var(--ease-out),
+    background-color 180ms ease;
+}
+
+.tidy-dock-item[data-dock="0"].is-docked {
+  background: var(--color-rose);
+  opacity: 1;
+  transform: translateY(-2px);
+}
+
+.tidy-dock-item[data-dock="1"].is-docked {
+  background: var(--color-sun);
+  opacity: 1;
+  transform: translateY(-2px);
+}
+
+.tidy-dock-item[data-dock="2"].is-docked {
+  background: var(--color-mint);
+  opacity: 1;
+  transform: translateY(-2px);
+}
+
+.tidy-memory {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.tidy-memory-bar {
+  display: block;
+  width: 62px;
+  height: 9px;
+  overflow: hidden;
+  border: 1.5px solid var(--color-paper);
+  border-radius: 999px;
+  background: #302a52;
+}
+
+.tidy-memory-bar b {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--color-accent);
+  transform: scaleX(0.72);
+  transform-origin: left center;
+  transition:
+    transform 260ms var(--ease-out),
+    background-color 220ms ease;
+}
+
+.tidy-desk.is-clear .tidy-memory-bar b {
+  background: var(--color-mint);
+}
+
+/* Patch 06: wish launch console */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.wish-control {
+  width: 100%;
+  gap: 12px;
+}
+
+.wish-scene {
+  --charge: 0;
+  --wish-color: var(--color-sun);
+  position: relative;
+  display: flex;
+  width: 100%;
+  height: 326px;
+  align-items: flex-end;
+  justify-content: center;
   overflow: hidden;
   border: 2px solid var(--color-ink);
   border-radius: 20px;
-  background: var(--color-sun-soft);
-}
-
-.cake-illustration {
-  display: block;
-  width: min(88%, 260px);
-  height: auto;
-  opacity: 0.58;
-  filter: saturate(0.35);
-  transform: translateY(2px) scale(0.92);
-  transition:
-    transform 260ms var(--ease-out),
-    opacity 220ms ease,
-    filter 220ms ease;
-}
-
-.cake-ribbon {
-  position: absolute;
-  padding: 6px 25px;
-  border: 2px solid var(--color-ink);
-  border-radius: 6px;
-  background: var(--color-ink);
-  box-shadow: 3px 3px 0 var(--color-accent);
+  background-color: #262143;
+  background-image:
+    radial-gradient(circle at 16% 28%, rgba(255, 253, 247, 0.88) 0 1.5px, transparent 2px),
+    radial-gradient(circle at 74% 34%, rgba(255, 212, 90, 0.78) 0 1.5px, transparent 2px),
+    radial-gradient(circle at 42% 60%, rgba(150, 217, 194, 0.7) 0 1.4px, transparent 2px),
+    radial-gradient(ellipse at 50% 92%, rgba(255, 212, 90, 0.16), transparent 54%);
+  background-size:
+    83px 71px,
+    127px 97px,
+    109px 89px,
+    auto;
+  box-shadow: 4px 4px 0 var(--color-accent);
   color: var(--color-paper);
-  font-family: var(--font-display);
-  font-size: 15px;
-  font-weight: 800;
+  cursor: crosshair;
+  touch-action: pan-y;
+  user-select: none;
+  isolation: isolate;
+}
+
+.wish-scene::before {
+  position: absolute;
+  bottom: -36px;
+  left: 50%;
+  width: 78%;
+  height: 214px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(255, 212, 90, 0.28), rgba(255, 212, 90, 0.06) 48%, transparent 72%);
+  content: "";
   pointer-events: none;
-  transform: rotate(-6deg);
+  transform: translateX(-50%);
   transition:
-    transform 220ms var(--ease-out),
-    opacity 180ms ease;
+    opacity 280ms ease,
+    transform 280ms var(--ease-out);
 }
 
-.cake-sparkles {
-  opacity: 0;
-  transition: opacity 220ms ease;
-}
-
-.cake-scene.is-free .cake-illustration {
+.wish-scene.has-wish::before {
   opacity: 1;
-  filter: saturate(1);
-  transform: translateY(-2px) scale(1.04);
+  transform: translateX(-50%) scale(1.06);
 }
 
-.cake-scene.is-free .cake-ribbon {
+.wish-scene.is-wished::before {
+  background: radial-gradient(ellipse, rgba(150, 217, 194, 0.24), rgba(150, 217, 194, 0.05) 48%, transparent 72%);
+  opacity: 0.72;
+}
+
+.wish-scene::after {
+  position: absolute;
+  top: 48%;
+  left: -38%;
+  width: 52%;
+  height: 2px;
+  border-radius: 999px;
+  background: var(--color-paper);
+  box-shadow:
+    0 8px 0 var(--color-sun),
+    0 -8px 0 var(--color-mint);
+  content: "";
   opacity: 0;
-  transform: rotate(-6deg) translateY(-28px) scale(0.94);
+  pointer-events: none;
+  transform: rotate(-4deg);
+  z-index: 6;
 }
 
-.cake-scene.is-free .cake-sparkles {
-  opacity: 1;
+.wish-scene.is-gusting::after {
+  animation: wish-gust 560ms var(--ease-out) both;
 }
 
-.unlock-button {
+.wish-topbar {
+  position: absolute;
+  top: 13px;
+  right: 15px;
+  left: 15px;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.wish-console-label {
+  color: var(--color-sun);
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+.wish-ribbon {
+  padding: 4px 10px;
+  border: 1.5px solid var(--color-paper);
+  border-radius: 999px;
+  background: rgba(40, 35, 66, 0.92);
+  box-shadow: 2px 2px 0 var(--color-accent);
+  color: var(--color-paper);
+  font-size: 11.5px;
+  font-weight: 800;
+  line-height: 1.4;
+  white-space: nowrap;
+  transition:
+    background-color 180ms ease,
+    color 180ms ease,
+    border-color 180ms ease;
+}
+
+.wish-scene.has-wish .wish-ribbon {
+  border-color: var(--color-ink);
+  background: var(--color-sun);
+  color: var(--color-ink);
+}
+
+.wish-scene.is-wished .wish-ribbon {
+  border-color: var(--color-ink);
+  background: var(--color-mint);
+  color: var(--color-ink);
+}
+
+.wish-options {
+  position: absolute;
+  top: 53px;
+  left: 50%;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  white-space: nowrap;
+  transform: translateX(-50%);
+  transition:
+    opacity 180ms ease,
+    transform 220ms var(--ease-out);
+}
+
+.wish-option {
   position: relative;
-  min-height: 58px;
+  cursor: pointer;
+}
+
+.wish-option input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.wish-option-face {
+  display: inline-flex;
+  min-height: 34px;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border: 2px solid var(--color-paper);
+  border-radius: 999px;
+  background: #302a52;
+  box-shadow: 2px 2px 0 var(--color-ink);
+  color: var(--color-paper);
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1;
+  transition:
+    transform 140ms var(--ease-out),
+    background-color 140ms ease,
+    color 140ms ease,
+    border-color 140ms ease,
+    box-shadow 140ms ease;
+}
+
+.wish-option-face::before {
+  width: 11px;
+  height: 11px;
+  flex: 0 0 auto;
+  background: var(--option-color, var(--color-sun));
+  clip-path: polygon(50% 0, 61% 36%, 100% 50%, 61% 64%, 50% 100%, 39% 64%, 0 50%, 39% 36%);
+  content: "";
+}
+
+.wish-option-face--coral {
+  --option-color: var(--color-accent);
+}
+
+.wish-option-face--sun {
+  --option-color: var(--color-sun);
+}
+
+.wish-option-face--mint {
+  --option-color: var(--color-mint);
+}
+
+.wish-option input:checked + .wish-option-face {
+  border-color: var(--color-ink);
+  background: var(--color-paper);
+  box-shadow: 3px 3px 0 var(--option-color, var(--color-sun));
+  color: var(--color-ink);
+  transform: translateY(-2px) rotate(-1deg);
+}
+
+.wish-option input:focus-visible + .wish-option-face {
+  outline: 3px solid var(--color-sun);
+  outline-offset: 3px;
+}
+
+.wish-options.is-nudged {
+  animation: wish-options-nudge 380ms var(--ease-out);
+}
+
+.wish-scene.is-wished .wish-options {
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -10px) scale(0.96);
+}
+
+.wish-orbit {
+  position: absolute;
+  bottom: 35px;
+  left: 50%;
+  border: 1.5px dashed rgba(255, 253, 247, 0.24);
+  border-radius: 50%;
+  content: "";
+  pointer-events: none;
+  transform: translateX(-50%) rotate(-5deg);
+  transition: border-color 220ms ease;
+}
+
+.wish-orbit--one {
+  width: 76%;
+  height: 148px;
+}
+
+.wish-orbit--two {
+  bottom: 53px;
+  width: 54%;
+  height: 101px;
+  border-color: rgba(255, 212, 90, 0.25);
+  transform: translateX(-50%) rotate(6deg);
+}
+
+.wish-scene.has-wish .wish-orbit--one {
+  border-color: rgba(255, 253, 247, 0.42);
+}
+
+.wish-glow {
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  width: 330px;
+  height: 210px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(255, 212, 90, 0.24), rgba(255, 212, 90, 0.06) 46%, transparent 70%);
+  pointer-events: none;
+  transform: translateX(-50%);
+  transition:
+    opacity 300ms ease,
+    transform 300ms var(--ease-out);
+}
+
+.wish-scene.has-wish .wish-glow {
+  opacity: 1;
+  transform: translateX(-50%) scale(1.08);
+}
+
+.wish-scene.is-wished .wish-glow {
+  background: radial-gradient(ellipse, rgba(150, 217, 194, 0.2), rgba(150, 217, 194, 0.04) 46%, transparent 70%);
+  opacity: 0.72;
+}
+
+.wish-illustration {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: min(88%, 300px);
+  height: auto;
+  margin-bottom: 8px;
+  transform: translateY(0) scale(1);
+  transition: transform 260ms var(--ease-out);
+}
+
+.wish-sparkles {
+  opacity: 0.22;
+  transition: opacity 240ms ease;
+}
+
+.wish-scene.has-wish .wish-sparkles {
+  opacity: 0.5;
+}
+
+.wish-scene.is-wished .wish-sparkles {
+  opacity: 1;
+  stroke: var(--color-sun);
+}
+
+.wish-flight {
+  opacity: 0;
+  transform: translateY(8px) scale(0.9);
+  transition:
+    opacity 220ms ease,
+    transform 420ms var(--ease-out);
+}
+
+.wish-payload {
+  position: absolute;
+  top: 94px;
+  left: 50%;
+  z-index: 3;
+  display: grid;
+  width: 46px;
+  height: 46px;
+  place-items: center;
+  border: 2px solid var(--color-paper);
+  border-radius: 50%;
+  background: rgba(48, 42, 82, 0.94);
+  box-shadow:
+    0 0 0 5px rgba(255, 253, 247, 0.08),
+    3px 3px 0 var(--color-ink);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 8px) scale(0.72);
+  transition:
+    opacity 180ms ease,
+    transform 260ms var(--ease-out),
+    box-shadow 240ms ease;
+}
+
+.wish-payload span {
+  display: block;
+  width: 24px;
+  height: 24px;
+  background: var(--wish-color, var(--color-sun));
+  clip-path: polygon(50% 0, 61% 36%, 100% 50%, 61% 64%, 50% 100%, 39% 64%, 0 50%, 39% 36%);
+}
+
+.wish-scene.has-wish .wish-payload {
+  opacity: 1;
+  transform: translate(-50%, 0) scale(calc(0.78 + var(--charge) * 0.34));
+}
+
+.wish-scene.is-wished .wish-payload {
+  opacity: 0;
+  transform: translate(-50%, -150px) scale(1.35) rotate(16deg);
+  transition-duration: 160ms, 780ms, 160ms;
+  transition-timing-function: ease, var(--ease-out), ease;
+}
+
+.wish-candle .wish-flame {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: wish-flame 780ms ease-in-out infinite alternate;
+  transition:
+    opacity 120ms ease,
+    transform 160ms var(--ease-out);
+}
+
+.wish-candle[data-candle="1"] .wish-flame {
+  animation-delay: -310ms;
+}
+
+.wish-candle[data-candle="2"] .wish-flame {
+  animation-delay: -590ms;
+}
+
+.wish-candle.is-out .wish-flame {
+  animation: none;
+  opacity: 0;
+  transform: translateY(-7px) scale(0.2);
+}
+
+.wish-candle .wish-smoke {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center bottom;
+}
+
+.wish-candle.is-out .wish-smoke {
+  animation: wish-smoke 900ms var(--ease-out) both;
+}
+
+.wish-scene.is-wished .wish-illustration {
+  transform: translateY(-1px) scale(1.02);
+}
+
+.wish-scene.is-wished .wish-flight {
+  opacity: 1;
+  transform: translateY(-28px) scale(1);
+}
+
+.wish-receipt {
+  position: absolute;
+  top: 52px;
+  left: 50%;
+  z-index: 5;
+  width: min(260px, calc(100% - 36px));
+  padding: 10px 14px 11px;
+  border: 2px solid var(--color-ink);
+  border-radius: 14px;
+  background: var(--color-paper);
+  box-shadow: 4px 4px 0 var(--color-accent);
+  color: var(--color-ink);
+  text-align: center;
+  transform: translate(-50%, 0) rotate(-1deg);
+  animation: wish-receipt-in 260ms var(--ease-out) both;
+}
+
+.wish-receipt[hidden] {
+  display: none;
+}
+
+.wish-receipt-label {
+  display: block;
+  margin-bottom: 2px;
+  color: var(--color-accent-deep);
+  font-size: 10.5px;
+  font-weight: 800;
+  line-height: 1.45;
+}
+
+.wish-receipt strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.wish-receipt p {
+  margin: 2px 0 0;
+  color: var(--color-ink-soft);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.wish-wind {
+  position: absolute;
+  z-index: 7;
+  display: flex;
+  width: 76px;
+  flex-direction: column;
+  gap: 5px;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -50%) rotate(-8deg);
+  transition: opacity 110ms ease;
+}
+
+.wish-wind.is-visible {
+  opacity: 0.95;
+}
+
+.wish-wind i {
+  display: block;
+  height: 4px;
+  border: 1.5px solid var(--color-ink);
+  border-radius: 999px;
+  background: var(--color-paper);
+}
+
+.wish-wind i:nth-child(1) {
+  width: 68%;
+  margin-left: auto;
+}
+
+.wish-wind i:nth-child(2) {
+  width: 100%;
+}
+
+.wish-wind i:nth-child(3) {
+  width: 54%;
+}
+
+.wish-actions {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 8px 14px;
+  flex-wrap: wrap;
+}
+
+.wish-button {
+  position: relative;
+  min-height: 54px;
   border-radius: 16px;
   background: var(--color-paper);
 }
 
-.unlock-button[aria-checked="true"] {
+.wish-button:disabled:not(.is-complete) {
+  border-style: dashed;
+  background: var(--color-surface);
+  box-shadow: 0 3px 0 var(--color-ink-faint);
+  color: var(--color-ink-soft);
+  cursor: not-allowed;
+  transform: none;
+}
+
+.wish-button.is-complete {
   background: var(--color-mint);
   box-shadow: 0 1px 0 var(--color-ink);
   transform: translateY(4px);
 }
 
-.unlock-button .lock-body {
-  transform-box: fill-box;
-  transform-origin: center;
-  transition: transform 180ms var(--ease-out);
+@media (min-width: 681px) {
+  #app[data-patch="windows"] .main-stage,
+  #app[data-patch="wish"] .main-stage {
+    position: relative;
+    display: block;
+    padding: 23px 29px 22px;
+  }
+
+  #app[data-patch="windows"] .companion,
+  #app[data-patch="wish"] .companion {
+    position: absolute;
+    top: 19px;
+    right: 24px;
+    z-index: 4;
+    width: 154px;
+    gap: 2px;
+    margin: 0;
+  }
+
+  #app[data-patch="windows"] .companion .mascot-frame,
+  #app[data-patch="wish"] .companion .mascot-frame {
+    width: 104px;
+    margin-left: auto;
+  }
+
+  #app[data-patch="windows"] .speech-bubble,
+  #app[data-patch="wish"] .speech-bubble {
+    max-width: 154px;
+    margin-bottom: 0;
+    padding: 7px 10px;
+    font-size: 12px;
+    line-height: 1.45;
+  }
+
+  #app[data-patch="windows"] .mascot-nameplate,
+  #app[data-patch="wish"] .mascot-nameplate {
+    display: none;
+  }
+
+  #app[data-patch="windows"] .stage-kicker,
+  #app[data-patch="windows"] .stage-title,
+  #app[data-patch="windows"] .stage-lead,
+  #app[data-patch="wish"] .stage-kicker,
+  #app[data-patch="wish"] .stage-title,
+  #app[data-patch="wish"] .stage-lead {
+    max-width: calc(100% - 178px);
+  }
+
+  #app[data-patch="windows"] .stage-title,
+  #app[data-patch="wish"] .stage-title {
+    margin-bottom: 10px;
+    font-size: clamp(2.2rem, 3.35vw, 3.3rem);
+  }
+
+  #app[data-patch="windows"] .stage-lead,
+  #app[data-patch="wish"] .stage-lead {
+    margin-bottom: 17px;
+    font-size: 15.5px;
+    line-height: 1.65;
+  }
+
+  #app[data-patch="windows"] .stage-copy,
+  #app[data-patch="wish"] .stage-copy {
+    max-width: none;
+  }
+
+  #app[data-patch="windows"] .stage-action,
+  #app[data-patch="wish"] .stage-action {
+    width: 100%;
+    max-width: none;
+  }
 }
 
-.unlock-button[aria-checked="true"] .lock-body {
-  transform: rotate(8deg) translateY(-1px);
+@media (pointer: coarse) {
+  .tidy-close {
+    min-height: 44px;
+    padding: 4px 10px;
+  }
+
+  .wish-options {
+    top: 45px;
+  }
+
+  .wish-option-face {
+    min-height: 44px;
+    padding-top: 6px;
+    padding-bottom: 6px;
+  }
+}
+
+@keyframes wish-flame {
+  0% {
+    transform: rotate(-3deg) scaleY(0.96);
+  }
+
+  100% {
+    transform: rotate(3deg) scaleY(1.04);
+  }
+}
+
+@keyframes wish-smoke {
+  0% {
+    opacity: 0.85;
+    transform: translateY(4px) scale(0.72);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(-20px) scale(1.16);
+  }
+}
+
+@keyframes wish-gust {
+  0% {
+    left: -38%;
+    opacity: 0;
+  }
+
+  18% {
+    opacity: 1;
+  }
+
+  100% {
+    left: 110%;
+    opacity: 0;
+  }
+}
+
+@keyframes wish-options-nudge {
+  0%,
+  100% {
+    transform: translateX(-50%);
+  }
+
+  25% {
+    transform: translateX(-53%) rotate(-1deg);
+  }
+
+  75% {
+    transform: translateX(-47%) rotate(1deg);
+  }
+}
+
+@keyframes wish-receipt-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -8px) scale(0.94) rotate(-1deg);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1) rotate(-1deg);
+  }
 }
 
 .ready-control {
@@ -2289,7 +3205,8 @@ input {
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  background: #1d1935;
+  object-fit: contain;
 }
 
 .memory-thumb.is-active {
@@ -2933,6 +3850,134 @@ input {
     max-width: none;
   }
 
+  .tidy-desk {
+    height: 356px;
+  }
+
+  .tidy-window--perfection {
+    top: 10px;
+    left: 8px;
+    width: 76%;
+  }
+
+  .tidy-window--gaze {
+    top: 108px;
+    right: 8px;
+    width: 76%;
+  }
+
+  .tidy-window--later {
+    top: 206px;
+    left: 14px;
+    width: 76%;
+  }
+
+  .tidy-window--happy {
+    width: 70%;
+  }
+
+  .tidy-window-name {
+    font-size: 12.5px;
+  }
+
+  .tidy-window-body {
+    padding: 6px 10px 8px;
+  }
+
+  .tidy-window-body strong {
+    font-size: 13px;
+  }
+
+  .tidy-window-body p {
+    font-size: 11px;
+  }
+
+  .tidy-taskbar {
+    gap: 4px;
+    padding: 0 7px;
+  }
+
+  .tidy-memory {
+    gap: 4px;
+    font-size: 9.5px;
+  }
+
+  .tidy-memory-bar {
+    width: 48px;
+  }
+
+  .wish-scene {
+    height: 316px;
+  }
+
+  .wish-topbar {
+    top: 11px;
+    right: 12px;
+    left: 12px;
+  }
+
+  .wish-console-label {
+    font-size: 12.5px;
+  }
+
+  .wish-ribbon {
+    padding: 3px 8px;
+    font-size: 10.5px;
+  }
+
+  .wish-options {
+    top: 45px;
+    max-width: calc(100% - 14px);
+    gap: 5px;
+  }
+
+  .wish-option-face {
+    min-height: 44px;
+    gap: 4px;
+    padding: 4px 7px;
+    font-size: 11px;
+  }
+
+  .wish-option-face::before {
+    width: 9px;
+    height: 9px;
+  }
+
+  .wish-illustration {
+    width: min(94%, 274px);
+  }
+
+  .wish-payload {
+    top: 98px;
+    width: 42px;
+    height: 42px;
+  }
+
+  .wish-payload span {
+    width: 22px;
+    height: 22px;
+  }
+
+  .wish-receipt {
+    top: 49px;
+    width: calc(100% - 24px);
+    padding: 9px 12px 10px;
+  }
+
+  .wish-receipt strong {
+    font-size: 22px;
+  }
+
+  .wish-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .wish-button {
+    width: 100%;
+    min-height: 56px;
+  }
+
   .btn--large {
     width: 100%;
     min-height: 58px;
@@ -3392,8 +4437,19 @@ input {
   .coupon-ticket,
   .continue-row,
   .heart-token,
-  .cake-illustration,
-  .cake-ribbon,
+  .tidy-window,
+  .tidy-dock-item,
+  .tidy-memory-bar b,
+  .tidy-window--happy,
+  .wish-illustration,
+  .wish-ribbon,
+  .wish-wind,
+  .wish-flight,
+  .wish-options,
+  .wish-payload,
+  .wish-receipt,
+  .wish-flame,
+  .wish-smoke,
   .mascot-arm,
   .mascot-crown,
   .progress-fill,
@@ -3425,6 +4481,9 @@ input {
   .speech-bubble,
   .coupon-ticket,
   .continue-row,
+  .wish-options,
+  .wish-payload,
+  .wish-receipt,
   .letter-dialog,
   .memory-dialog,
   .memory-photo {
@@ -3439,6 +4498,34 @@ input {
   .memory-dialog.is-closing {
     transition-duration: 80ms;
     transition-property: opacity;
+  }
+
+  .wish-illustration,
+  .wish-ribbon,
+  .wish-flight,
+  .wish-options,
+  .wish-payload {
+    transition-property: opacity;
+  }
+
+  .wish-scene.is-wished .wish-illustration,
+  .wish-scene.is-wished .wish-flight,
+  .wish-scene.is-wished .wish-options,
+  .wish-scene.is-wished .wish-payload {
+    transform: none;
+  }
+
+  .wish-scene.is-wished .wish-options {
+    transform: translateX(-50%);
+  }
+
+  .tidy-window.is-minimized {
+    transform: none;
+  }
+
+  .tidy-desk.is-clear .tidy-window--happy {
+    animation: none;
+    transform: none;
   }
 
   .btn,
@@ -3477,7 +4564,13 @@ input {
   }
 
   .float-like,
-  .reboot-curtain.is-visible .reboot-glyph {
+  .reboot-curtain.is-visible .reboot-glyph,
+  .wish-flame,
+  .wish-candle.is-out .wish-smoke,
+  .wish-scene.is-gusting::after,
+  .wish-options.is-nudged,
+  .wish-receipt,
+  .tidy-desk.is-clear .tidy-window--happy {
     animation: none;
   }
 
